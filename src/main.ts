@@ -99,8 +99,9 @@ let pad: DriveWorld | null = null;
 let minimap: Minimap | null = null;
 const minimapImages = new Map<string, MinimapImage | null>();
 let drive: Drive | null = null;
-/** Police chase: 0 = off, 1..3 = easy / medium / hard. Races run on the map that has a race loop. */
-const CHASE_MAP = "bucharest";
+/** Police chase: 0 = off, 1..3 = easy / medium / hard. Races run on maps that have a race loop. */
+const CHASE_MAPS = new Set(["bucharest", "nyc_i95"]);
+const DEFAULT_CHASE_MAP = "bucharest";
 const CHASE_STORAGE_KEY = "ddr.chase";
 let chaseLevel = 0;
 let race: RaceSession | null = null;
@@ -132,9 +133,9 @@ function selectChase(level: number): void {
   } catch {
     // ignore storage errors in restricted contexts
   }
-  // races run on the map with a race loop
-  if (chaseLevel > 0 && currentMap().id !== CHASE_MAP) {
-    const mi = maps.findIndex((m) => m.id === CHASE_MAP);
+  // races run on maps with a race loop
+  if (chaseLevel > 0 && !CHASE_MAPS.has(currentMap().id)) {
+    const mi = maps.findIndex((m) => m.id === DEFAULT_CHASE_MAP);
     if (mi >= 0) selectMap(mi);
   }
   updateChaseLabel();
@@ -242,7 +243,7 @@ function selectMap(i: number): void {
   if (drive || startingDrive || maps.length === 0) return;
   mapIndex = ((i % maps.length) + maps.length) % maps.length;
   // another map: no race loop there, chase off
-  if (chaseLevel > 0 && currentMap().id !== CHASE_MAP) {
+  if (chaseLevel > 0 && !CHASE_MAPS.has(currentMap().id)) {
     chaseLevel = 0;
     updateChaseLabel();
   }
@@ -338,7 +339,7 @@ async function startDrive(): Promise<void> {
     renderer.toneMappingExposure = pad.exposure;
     const difficulty = chaseDifficulty();
     const aiDrivers = currentDriverId() !== "none" ? driverManager : null;
-    if (difficulty && mapDef.id === CHASE_MAP) {
+    if (difficulty && CHASE_MAPS.has(mapDef.id)) {
       el.loading.textContent = "Lining up the racers…";
       race = await RaceSession.create(
         RAPIER,
@@ -596,7 +597,7 @@ tuning.onChange((id) => {
     } catch {
       chaseLevel = 0;
     }
-    if (currentMap().id !== CHASE_MAP) chaseLevel = 0;
+    if (!CHASE_MAPS.has(currentMap().id)) chaseLevel = 0;
     updateChaseLabel();
     tuning.load().catch((e) => console.warn("[tuning] not loaded:", e));
     await select(0);

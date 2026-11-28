@@ -37,6 +37,8 @@ export class TrafficSession implements RaceHooks {
   private swapT = 20;
   private names: string[] = [];
 
+  private readonly targetCount: number;
+
   private constructor(
     private readonly R: typeof RAPIER,
     private readonly pad: DriveWorld,
@@ -47,6 +49,7 @@ export class TrafficSession implements RaceHooks {
     private readonly driverManager: DriverManager | null,
   ) {
     this.spawn = pad.spawn;
+    this.targetCount = Math.min(COUNT, Math.max(8, Math.floor(net.size / 10)));
     pad.world.step(); // scene queries know the map colliders before the first ground ray
   }
 
@@ -86,8 +89,8 @@ export class TrafficSession implements RaceHooks {
     this.player = newParticipant("You", "racer", true, drive.def, drive.vehicle);
     this.all.push(this.player);
     const p = drive.vehicle.pos;
-    for (let i = 0; i < COUNT; i++) {
-      const placed = this.findSpot(p.x, p.z, i < COUNT / 2 ? 40 : NEAR_MIN, NEAR_MAX);
+    for (let i = 0; i < this.targetCount; i++) {
+      const placed = this.findSpot(p.x, p.z, i < this.targetCount / 2 ? 40 : NEAR_MIN, NEAR_MAX);
       if (placed) this.spawnCar(placed);
     }
   }
@@ -132,8 +135,9 @@ export class TrafficSession implements RaceHooks {
 
   /** A new random loop starting rMin..rMax from (x, z), and a start point on it in that ring. */
   private findSpot(x: number, z: number, rMin: number, rMax: number, hidden = false): { route: Route; s: number } | null {
-    for (let tries = 0; tries < 16; tries++) {
-      const start = this.net.randomNodeNear(x, z, rMin, rMax, Math.random);
+    for (let tries = 0; tries < 20; tries++) {
+      let start = this.net.randomNodeNear(x, z, rMin, rMax, Math.random);
+      if (start < 0) start = this.net.randomNodeNear(x, z, rMin, 900, Math.random);
       if (start < 0) return null;
       const route = this.net.randomLoop(start, 1500 + Math.random() * 2500, Math.random);
       if (!route) continue;
@@ -216,7 +220,7 @@ export class TrafficSession implements RaceHooks {
         gone = hidden[Math.floor(Math.random() * hidden.length)];
       }
       if (gone) this.despawn(gone);
-      if (this.cars.length < COUNT) {
+      if (this.cars.length < this.targetCount) {
         // one per check keeps the frame cheap
         const spot = this.findSpot(pp.x, pp.z, NEAR_MIN, NEAR_MAX, true);
         if (spot) this.spawnCar(spot);

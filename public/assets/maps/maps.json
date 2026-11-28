@@ -46,6 +46,7 @@
         1100
       ],
       "edges": "assets/maps/nyc_i95/i95_edges.json",
+      "radar": "assets/maps/nyc_i95/i95_radar.json",
       "light": {
         "exposure": 0.78,
         "sun": 2.4,

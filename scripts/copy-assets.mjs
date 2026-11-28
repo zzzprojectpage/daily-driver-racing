@@ -66,6 +66,8 @@ syncDir(
     "nyc_i95/i95.glb",
     "nyc_i95/i95_collision.glb",
     "nyc_i95/i95_edges.json",
+    "nyc_i95/i95_radar.json",
+    "nyc_i95/nyc_i95_race_route.json",
     "bucharest/bucharest.glb",
     "bucharest/bucharest_collision.glb",
     "bucharest/bucharest_props.glb",
