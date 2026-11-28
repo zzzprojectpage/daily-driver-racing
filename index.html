@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Daily Driver Racing</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" crossorigin src="./assets/index-CEndPiwE.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="ui">
+        <header id="title">
+          <h1>Daily Driver Racing</h1>
+          <p class="subtitle">2000s daily drivers · open world &amp; police chase</p>
+        </header>
+
+        <div id="device-switch" class="seg" role="group" aria-label="Controls">
+          <button type="button" data-dev="pc">PC</button>
+          <button type="button" data-dev="mobile">Mobile</button>
+        </div>
+
+        <section id="specs" class="panel">
+          <h2 id="car-name">—</h2>
+          <dl>
+            <dt>Engine</dt><dd id="car-engine">—</dd>
+            <dt>Power</dt><dd id="car-power">—</dd>
+            <dt>Torque</dt><dd id="car-torque">—</dd>
+            <dt>Mass</dt><dd id="car-mass">—</dd>
+            <dt>Gearbox</dt><dd id="car-gearbox">—</dd>
+            <dt>Tyres</dt><dd id="car-tyres">—</dd>
+          </dl>
+          <div id="driver-select" class="driver-row">
+            <span class="driver-label">Driver</span>
+            <div class="driver-controls">
+              <button id="driver-prev" class="driver-btn" type="button" aria-label="Previous driver">▲</button>
+              <span id="driver-name">—</span>
+              <button id="driver-next" class="driver-btn" type="button" aria-label="Next driver">▼</button>
+            </div>
+          </div>
+          <div id="map-select" class="driver-row">
+            <span class="driver-label">Map</span>
+            <div class="driver-controls">
+              <button id="map-prev" class="driver-btn" type="button" aria-label="Previous map">◀</button>
+              <span id="map-name" title="">—</span>
+              <button id="map-next" class="driver-btn" type="button" aria-label="Next map">▶</button>
+            </div>
+          </div>
+          <div id="chase-select" class="driver-row">
+            <span class="driver-label">Mode</span>
+            <div class="driver-controls">
+              <button id="chase-prev" class="driver-btn" type="button" aria-label="Previous mode">◀</button>
+              <span id="chase-name">Open world</span>
+              <button id="chase-next" class="driver-btn" type="button" aria-label="Next mode">▶</button>
+            </div>
+          </div>
+          <div id="chase-mode" class="chase-mode"></div>
+        </section>
+
+        <nav id="car-nav">
+          <button id="nav-prev" class="nav-btn" aria-label="Previous car">◀</button>
+          <div id="car-dots"></div>
+          <button id="nav-next" class="nav-btn" aria-label="Next car">▶</button>
+          <button id="drive-btn" class="drive-btn" aria-label="Start driving">DRIVE</button>
+        </nav>
+
+        <footer id="help">
+          <span>← → / A D — car · ↑ ↓ — driver · M — map · G — mode · Enter — drive · drag — orbit · scroll — zoom</span>
+        </footer>
+      </div>
+
+      <div id="loading">Loading cars…</div>
+    </div>
+  </body>
+</html>

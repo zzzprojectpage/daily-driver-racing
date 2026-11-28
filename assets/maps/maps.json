@@ -1,0 +1,118 @@
+{
+  "maps": [
+    {
+      "id": "testpad",
+      "name": "Test pad",
+      "kind": "testpad",
+      "place": "Flat 400 m pad with cones"
+    },
+    {
+      "id": "nyc_i95",
+      "name": "New York · I-95",
+      "place": "Washington Heights, New York: the I-95 interchange by the Harlem River (99.Miles)",
+      "kind": "glb",
+      "visual": "assets/maps/nyc_i95/i95.glb",
+      "collision": "assets/maps/nyc_i95/i95_collision.glb",
+      "spawns": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "yawDeg": 0
+        },
+        {
+          "x": 60,
+          "y": -0.1,
+          "z": -442,
+          "yawDeg": -90
+        },
+        {
+          "x": -150,
+          "y": -11.1,
+          "z": -250,
+          "yawDeg": -90
+        },
+        {
+          "x": 450,
+          "y": -16.3,
+          "z": -308,
+          "yawDeg": 99
+        }
+      ],
+      "killY": -50,
+      "viewFar": 1300,
+      "fog": [
+        220,
+        1100
+      ],
+      "edges": "assets/maps/nyc_i95/i95_edges.json",
+      "light": {
+        "exposure": 0.78,
+        "sun": 2.4,
+        "hemi": 0.3,
+        "env": 0.25
+      }
+    },
+    {
+      "id": "bucharest",
+      "name": "București · Unirii",
+      "place": "Bucharest centre around Piața Unirii, built from OpenStreetMap",
+      "kind": "glb",
+      "visual": "assets/maps/bucharest/bucharest.glb",
+      "collision": "assets/maps/bucharest/bucharest_collision.glb",
+      "spawns": [
+        {
+          "x": -260.72,
+          "y": 0.03,
+          "z": 142.71,
+          "yawDeg": 86.2
+        },
+        {
+          "x": -586.75,
+          "y": 0.03,
+          "z": -235.46,
+          "yawDeg": 174.8
+        },
+        {
+          "x": -1377.7,
+          "y": 0.03,
+          "z": -618.93,
+          "yawDeg": 83.8
+        },
+        {
+          "x": 750.79,
+          "y": 0.03,
+          "z": -895.31,
+          "yawDeg": 105.0
+        },
+        {
+          "x": -50.35,
+          "y": 0.03,
+          "z": -873.82,
+          "yawDeg": -178.3
+        },
+        {
+          "x": -509.9,
+          "y": 0.03,
+          "z": 676.64,
+          "yawDeg": 125.2
+        }
+      ],
+      "killY": -15,
+      "viewFar": 1400,
+      "fog": [
+        250,
+        1300
+      ],
+      "propsModel": "assets/maps/bucharest/bucharest_props.glb",
+      "props": "assets/maps/bucharest/bucharest_props.json",
+      "light": {
+        "exposure": 0.85,
+        "sun": 2.6,
+        "hemi": 0.35,
+        "env": 0.3
+      },
+      "radar": "assets/maps/bucharest/bucharest_radar.json"
+    }
+  ]
+}

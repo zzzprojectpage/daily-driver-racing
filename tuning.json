@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "values": [
+    { "id": "steer.speed", "label": "Steering speed (lock/s)", "value": 3.0, "min": 0.5, "max": 6, "step": 0.1 },
+    { "id": "steer.fullLockDeg", "label": "Full lock road angle (deg)", "value": 36, "min": 20, "max": 45, "step": 1 },
+    { "id": "steer.highSpeedLockDeg", "label": "Lock at 180 km/h (deg)", "value": 7, "min": 2, "max": 20, "step": 0.5 },
+    { "id": "steer.countersteer", "label": "Counter-steer assist", "value": 0.3, "min": 0, "max": 1, "step": 0.05 },
+    { "id": "tyre.grip", "label": "Tyre grip", "value": 1.0, "min": 0.6, "max": 1.4, "step": 0.01 },
+    { "id": "brake.bias", "label": "Brake bias front", "value": 0.7, "min": 0.5, "max": 0.85, "step": 0.01 },
+    { "id": "assist.abs", "label": "ABS", "value": true },
+    { "id": "assist.esc", "label": "ESC stability control", "value": true },
+    { "id": "assist.tc", "label": "Traction control", "value": true },
+    { "id": "susp.damp", "label": "Damping scale", "value": 1, "min": 0, "max": 2, "step": 0.05 },
+    { "id": "susp.arb", "label": "Anti-roll bar scale", "value": 1, "min": 0, "max": 2, "step": 0.05 },
+    { "id": "susp.stop", "label": "Suspension stop scale", "value": 1, "min": 0, "max": 1, "step": 0.05 },
+    { "id": "cam.fov", "label": "Cockpit field of view", "value": 60, "min": 45, "max": 75, "step": 1 },
+    { "id": "cam.headMotion", "label": "Cockpit head motion", "value": 1.0, "min": 0, "max": 2, "step": 0.05 },
+    { "id": "cam.chaseDistance", "label": "Chase distance (m)", "value": 7.5, "min": 4, "max": 12, "step": 0.25 },
+    { "id": "seat.forward", "label": "Seat forward (m)", "value": 0, "min": -0.12, "max": 0.12, "step": 0.005 },
+    { "id": "seat.height", "label": "Seat height (m)", "value": 0, "min": -0.08, "max": 0.08, "step": 0.005 },
+    { "id": "driver.handGripAngle", "label": "Hand grip angle (deg)", "value": 90, "min": 60, "max": 115, "step": 1 }
+  ]
+}
