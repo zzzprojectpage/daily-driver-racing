@@ -8,6 +8,7 @@ import type { CarDef } from "../cars";
 import type { DriveWorld } from "../world/types";
 import type { Drive, RaceHooks } from "../drive";
 import type { Minimap, MapMarker } from "../hud/minimap";
+import type { DriverManager } from "../drivers/driver";
 import { AiCar, loadLodTemplate, newParticipant, type DriveContext, type Participant } from "./aicar";
 import { RoadNet } from "./roadnet";
 import type { Route } from "./route";
@@ -43,20 +44,30 @@ export class TrafficSession implements RaceHooks {
     private readonly defs: CarDef[],
     private readonly templates: Map<string, THREE.Group>,
     private readonly minimap: Minimap | null,
+    private readonly driverManager: DriverManager | null,
   ) {
     this.spawn = pad.spawn;
     pad.world.step(); // scene queries know the map colliders before the first ground ray
   }
 
   /** Null when the map has no road data (traffic needs the radar roads). */
-  static async create(R: typeof RAPIER, pad: DriveWorld, cars: CarDef[], minimap: Minimap | null): Promise<TrafficSession | null> {
+  static async create(
+    R: typeof RAPIER,
+    pad: DriveWorld,
+    cars: CarDef[],
+    minimap: Minimap | null,
+    driverManager: DriverManager | null = null,
+  ): Promise<TrafficSession | null> {
     if (!pad.radar) return null;
     const net = new RoadNet(pad.radar);
     if (net.size < 50) return null;
     const defs = cars.filter((c) => c.id !== "logan_police");
     const tpl = new Map<string, THREE.Group>();
-    await Promise.all(defs.map(async (c) => tpl.set(c.id, await loadLodTemplate(c))));
-    return new TrafficSession(R, pad, net, defs, tpl, minimap);
+    await Promise.all([
+      ...defs.map(async (c) => tpl.set(c.id, await loadLodTemplate(c))),
+      ...(driverManager ? [driverManager.preloadAll()] : []),
+    ]);
+    return new TrafficSession(R, pad, net, defs, tpl, minimap, driverManager);
   }
 
   private readonly groundY = (x: number, z: number): number => {
@@ -95,6 +106,7 @@ export class TrafficSession implements RaceHooks {
       this.nextName(),
       "traffic",
       Math.random,
+      this.driverManager,
     );
     this.setupDriver(car);
     this.place(car, spot.route, spot.s);
@@ -211,7 +223,7 @@ export class TrafficSession implements RaceHooks {
       }
     }
     this.drive.camera.getWorldPosition(this.camPos);
-    for (const c of this.cars) c.sync(alpha, this.camPos);
+    for (const c of this.cars) c.sync(alpha, this.camPos, dt);
     if (this.minimap) {
       this.markers.length = 0;
       for (const c of this.cars) this.markers.push({ x: c.p.vehicle.pos.x, z: c.p.vehicle.pos.z, kind: "traffic" });

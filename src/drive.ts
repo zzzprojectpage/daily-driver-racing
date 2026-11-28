@@ -454,45 +454,78 @@ export class Drive {
     }
   }
 
-  // ---- mouse look: a little while driving, all round when stopped (drag) ----
+  // ---- mouse & touch look: drag on canvas to look around (free 360° when stopped or touch-dragging) ----
   private mouseYaw = 0;
   private mousePitch = 0;
   private mouseIdle = 0;
   private dragging = false;
+  private touchLookId: number | null = null;
+  private touchLastX = 0;
+  private touchLastY = 0;
   private freeLook = false;
-  private readonly onMouseMove = (e: MouseEvent) => {
-    const dx = e.movementX || 0;
-    const dy = e.movementY || 0;
-    if (!dx && !dy) return;
-    this.mouseIdle = 0;
-    if (this.freeLook && this.dragging) {
-      this.mouseYaw -= dx * 0.005;
-      this.mousePitch = THREE.MathUtils.clamp(this.mousePitch - dy * 0.004, -60 * DEG, 45 * DEG);
-    } else if (!this.freeLook) {
-      this.mouseYaw = THREE.MathUtils.clamp(this.mouseYaw - dx * 0.0016, -MOUSE_YAW_MAX, MOUSE_YAW_MAX);
-      this.mousePitch = THREE.MathUtils.clamp(this.mousePitch - dy * 0.0012, -MOUSE_PITCH_MAX, MOUSE_PITCH_MAX);
+  private readonly onPointerDown = (e: PointerEvent) => {
+    if ((e.target as HTMLElement)?.tagName !== "CANVAS") return;
+    if (e.pointerType === "mouse") {
+      if (e.button === 0) this.dragging = true;
+    } else if (this.touchLookId === null) {
+      this.touchLookId = e.pointerId;
+      this.touchLastX = e.clientX;
+      this.touchLastY = e.clientY;
+      this.mouseIdle = 0;
     }
   };
-  private readonly onMouseDown = (e: MouseEvent) => {
-    if (e.button === 0 && (e.target as HTMLElement)?.tagName === "CANVAS") this.dragging = true;
+  private readonly onPointerMove = (e: PointerEvent) => {
+    if (e.pointerType === "mouse") {
+      const dx = e.movementX || 0;
+      const dy = e.movementY || 0;
+      if (!dx && !dy) return;
+      this.mouseIdle = 0;
+      if (this.freeLook && this.dragging) {
+        this.mouseYaw -= dx * 0.005;
+        this.mousePitch = THREE.MathUtils.clamp(this.mousePitch - dy * 0.004, -60 * DEG, 45 * DEG);
+      } else if (!this.freeLook) {
+        this.mouseYaw = THREE.MathUtils.clamp(this.mouseYaw - dx * 0.0016, -MOUSE_YAW_MAX, MOUSE_YAW_MAX);
+        this.mousePitch = THREE.MathUtils.clamp(this.mousePitch - dy * 0.0012, -MOUSE_PITCH_MAX, MOUSE_PITCH_MAX);
+      }
+      return;
+    }
+    if (e.pointerId !== this.touchLookId) return;
+    const dx = e.clientX - this.touchLastX;
+    const dy = e.clientY - this.touchLastY;
+    this.touchLastX = e.clientX;
+    this.touchLastY = e.clientY;
+    if (!dx && !dy) return;
+    this.mouseIdle = 0;
+    this.mouseYaw -= dx * 0.006;
+    this.mousePitch = THREE.MathUtils.clamp(this.mousePitch - dy * 0.0045, -60 * DEG, 45 * DEG);
   };
-  private readonly onMouseUp = () => {
-    this.dragging = false;
+  private readonly onPointerUp = (e: PointerEvent) => {
+    if (e.pointerType === "mouse") this.dragging = false;
+    else if (e.pointerId === this.touchLookId) this.touchLookId = null;
   };
   private mouseBound = false;
 
   private bindMouse(on: boolean): void {
     if (on === this.mouseBound) return;
     this.mouseBound = on;
+    if (!on) {
+      this.dragging = false;
+      this.touchLookId = null;
+    }
     const f = on ? window.addEventListener : window.removeEventListener;
-    f.call(window, "mousemove", this.onMouseMove as EventListener);
-    f.call(window, "mousedown", this.onMouseDown as EventListener);
-    f.call(window, "mouseup", this.onMouseUp as EventListener);
+    f.call(window, "pointermove", this.onPointerMove as EventListener);
+    f.call(window, "pointerdown", this.onPointerDown as EventListener);
+    f.call(window, "pointerup", this.onPointerUp as EventListener);
+    f.call(window, "pointercancel", this.onPointerUp as EventListener);
   }
 
-  /** Free look only while (nearly) stopped; driving off brings the view back to a small range. */
+  /** Free look while stopped or touch-dragging; driving off eases the view back ahead once released. */
   private updateMouseLook(dt: number, speedKmh: number): void {
     this.bindMouse(true);
+    if (this.touchLookId !== null) {
+      this.mouseIdle = 0;
+      return;
+    }
     this.mouseIdle += dt;
     if (speedKmh < 3) {
       this.freeLook = true;

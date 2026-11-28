@@ -13,6 +13,7 @@ import type { LoadedCar } from "../showroom";
 import type { DriveWorld } from "../world/types";
 import type { Drive, RaceHooks } from "../drive";
 import type { Minimap, MapMarker } from "../hud/minimap";
+import type { DriverManager } from "../drivers/driver";
 import { VEHICLE_GROUP } from "../vehicle/vehicle";
 import { Route } from "./route";
 import { AiCar, LightBar, loadLodTemplate, newParticipant, roofTop, type DriveContext, type Participant } from "./aicar";
@@ -52,6 +53,7 @@ export interface RaceSetup {
   playerLoaded: LoadedCar;
   cars: CarDef[];
   difficulty: Difficulty;
+  driverManager?: DriverManager | null;
 }
 
 export class RaceSession implements RaceHooks {
@@ -163,7 +165,10 @@ export class RaceSession implements RaceHooks {
   ): Promise<RaceSession> {
     const route = await Route.load(`${base}assets/maps/${mapId}/${mapId}_race_route.json`);
     const tpl = new Map<string, THREE.Group>();
-    await Promise.all(setup.cars.map(async (c) => tpl.set(c.id, await loadLodTemplate(c))));
+    await Promise.all([
+      ...setup.cars.map(async (c) => tpl.set(c.id, await loadLodTemplate(c))),
+      ...(setup.driverManager ? [setup.driverManager.preloadAll()] : []),
+    ]);
     return new RaceSession(R, pad, route, setup, tpl, minimap, parent);
   }
 
@@ -192,6 +197,7 @@ export class RaceSession implements RaceHooks {
       name,
       role,
       Math.random,
+      this.setup.driverManager ?? null,
     );
     const p = car.p;
     p.proj = this.route.project(p.vehicle.pos.x, p.vehicle.pos.z, -1, p.proj);
@@ -323,7 +329,7 @@ export class RaceSession implements RaceHooks {
     this.drive.camera.getWorldPosition(this.camPos);
     for (const a of this.ai) {
       if (a.p.out) continue;
-      a.sync(alpha, this.camPos);
+      a.sync(alpha, this.camPos, dt);
       if (a.lightBar) a.lightBar.update(dt);
     }
     this.playerBar?.update(dt);

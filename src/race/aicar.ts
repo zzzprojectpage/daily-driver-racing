@@ -12,6 +12,7 @@ import { assetUrl, type CarDef } from "../cars";
 import { Vehicle, CG_HEIGHT, type StepControls, type WheelKey } from "../vehicle/vehicle";
 import type { Spawn } from "../world/types";
 import { tuning } from "../tuning";
+import type { DriverManager, DriverRig } from "../drivers/driver";
 import type { Route, Projection, RouteSample } from "./route";
 
 export type Role = "racer" | "cop" | "traffic";
@@ -298,6 +299,7 @@ export class AiCar {
   readonly rig = new THREE.Group();
   readonly ctrl: StepControls;
   readonly lightBar: LightBar | null;
+  private readonly driverRig: DriverRig | null = null;
   private readonly wheels = new Map<WheelKey, WheelRig>();
   private readonly meshes: THREE.Mesh[] = [];
   private shadows = false;
@@ -339,6 +341,7 @@ export class AiCar {
     name: string,
     role: Role,
     rng: () => number,
+    driverManager: DriverManager | null = null,
   ) {
     const v = new Vehicle(R, world, def, ground, spawn, { carCollisions: true });
     v.traceOn = false;
@@ -370,13 +373,28 @@ export class AiCar {
       const m = o as THREE.Mesh;
       if (m.isMesh) this.meshes.push(m);
     });
+    if (driverManager) {
+      const rig = driverManager.createRandomRigSync(rng);
+      if (rig) {
+        rig.root.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh) {
+            m.castShadow = false;
+            m.receiveShadow = false;
+          }
+        });
+        rig.setCockpitMode(false);
+        rig.mount(car, def, driverManager.getInteriorTargets(def.id, def));
+        this.driverRig = rig;
+      }
+    }
     this.lightBar = role === "cop" ? new LightBar(car, roofTop(car)) : null;
     scene.add(this.rig);
     this.sync(1);
   }
 
   /** Visual pose from the physics (alpha = interpolation between the last two substeps). */
-  sync(alpha: number, camPos?: THREE.Vector3): void {
+  sync(alpha: number, camPos?: THREE.Vector3, dt = 0): void {
     const v = this.p.vehicle;
     this.rig.position.lerpVectors(v.prevPos, v.pos, alpha);
     this.rig.quaternion.slerpQuaternions(v.prevQuat, v.quat, alpha);
@@ -386,13 +404,25 @@ export class AiCar {
       rig.spin.rotation.x = -w.spinAngle;
       rig.steer.position.y = w.center.y + (w.compression - w.eq);
     }
+    let dist = 0;
     if (camPos) {
-      const d = camPos.distanceTo(this.rig.position);
-      this.rig.visible = d < 350;
-      const sh = d < 45;
+      dist = camPos.distanceTo(this.rig.position);
+      this.rig.visible = dist < 350;
+      const sh = dist < 45;
       if (sh !== this.shadows) {
         this.shadows = sh;
         for (const m of this.meshes) m.castShadow = sh;
+      }
+    }
+    if (this.driverRig) {
+      const showDriver = !camPos || dist < 100;
+      this.driverRig.root.visible = showDriver;
+      if (showDriver && dt > 0 && (!camPos || dist < 55)) {
+        this.driverRig.update(dt, {
+          steeringWheelAngle: v.steering.steeringWheelAngle,
+          throttle: this.ctrl.throttle,
+          brake: this.ctrl.brake,
+        });
       }
     }
   }
@@ -405,6 +435,7 @@ export class AiCar {
   }
 
   dispose(world: RAPIER.World): void {
+    this.driverRig?.dispose();
     this.lightBar?.dispose();
     this.rig.removeFromParent();
     if (!this.p.out) world.removeRigidBody(this.p.vehicle.body);

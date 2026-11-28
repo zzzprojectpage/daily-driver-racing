@@ -1149,6 +1149,29 @@ export class DriverManager {
     await this.loadTemplate(driverId);
   }
 
+  /** Preloads every driver GLB in drivers.json into the cache. */
+  async preloadAll(): Promise<void> {
+    await Promise.all(
+      this.file.drivers.map((d) => this.preload(d.id).catch((e) => console.warn(`[driver] preload ${d.id}:`, e))),
+    );
+  }
+
+  /** Synchronously clones a preloaded driver template (null if not yet cached). */
+  createRigSync(driverId: string): DriverRig | null {
+    const def = this.getDriverDef(driverId);
+    const template = this.cache.get(driverId);
+    if (!def || !template) return null;
+    return new DriverRig(def, SkeletonUtils.clone(template));
+  }
+
+  /** Picks a random preloaded driver and returns a new independent DriverRig. */
+  createRandomRigSync(rng: () => number = Math.random): DriverRig | null {
+    const ready = this.file.drivers.filter((d) => this.cache.has(d.id));
+    if (!ready.length) return null;
+    const pick = ready[Math.floor(rng() * ready.length)];
+    return this.createRigSync(pick.id);
+  }
+
   /** Creates a new independent `DriverRig` instance for the given driver id. */
   async createRig(driverId: string): Promise<DriverRig> {
     const def = this.getDriverDef(driverId);

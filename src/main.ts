@@ -330,6 +330,7 @@ async function startDrive(): Promise<void> {
     minimap.show(true);
     renderer.toneMappingExposure = pad.exposure;
     const difficulty = chaseDifficulty();
+    const aiDrivers = currentDriverId() !== "none" ? driverManager : null;
     if (difficulty && mapDef.id === CHASE_MAP) {
       el.loading.textContent = "Lining up the racers…";
       race = await RaceSession.create(
@@ -337,7 +338,7 @@ async function startDrive(): Promise<void> {
         pad,
         import.meta.env.BASE_URL,
         mapDef.id,
-        { playerCar: def, playerLoaded: car, cars: cars.cars, difficulty },
+        { playerCar: def, playerLoaded: car, cars: cars.cars, difficulty, driverManager: aiDrivers },
         minimap,
         appEl,
       );
@@ -347,7 +348,7 @@ async function startDrive(): Promise<void> {
     } else {
       if (pad.radar) {
         el.loading.textContent = "Filling the streets…";
-        traffic = await TrafficSession.create(RAPIER, pad, cars.cars, minimap);
+        traffic = await TrafficSession.create(RAPIER, pad, cars.cars, minimap, aiDrivers);
       }
       hud.showHint(
         "W/↑ gas · S/↓ brake, hold to reverse · A D steer · Space handbrake · T next start · N map · C camera · mouse / Q E X look (stopped: drag to look around) · Esc car select",
