@@ -1,0 +1,4 @@
+{
+ "logan_police": {"src": "/home/test/Desktop/DailyDriverRacing/assets/downloads/logan-politia/daciarenault_logan_politia_-_high-poly_2k.glb", "steer": "Object_43", "paint": "body", "metallic": 0.15, "target_wheelbase": 2.63, "zmax": 1.75, "caliper_objs": ["Object_52", "Object_61"], "decimate": {"Object_47": 0.25, "Object_31": 0.25, "Object_56": 0.25, "Object_35": 0.25, "Object_52": 0.3, "Object_61": 0.3}},
+ "logan_race": {"src": "/home/test/Desktop/DailyDriverRacing/assets/downloads/logan-ollis/2026_dacia_logan_ollis_garage_racing_2k.glb", "steer": "steer_src", "steer_join": ["Object_53", "Object_55", "Object_49", "Object_51"], "paint": null, "target_wheelbase": 2.63, "zmax": 1.7, "wheel_objs": ["Object_101", "Object_99", "Object_105", "Object_103", "Object_15"], "split_center": [0.0, 0.004], "caliper_objs": ["Object_15"]}
+}

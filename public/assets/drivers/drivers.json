@@ -1,0 +1,1516 @@
+{
+  "units": "metres",
+  "axes": "glTF: +Y up, character/car faces -Z, +X = right, -X = left; driver origin on floor between feet",
+  "drivers": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "file": "assets/drivers/claude/claude.glb",
+      "source_file": "assets/drivers/gta_v_-_claude_mod.glb",
+      "credit": {
+        "title": "GTA V - Claude (Mod)",
+        "author": "Zorg_Sinister",
+        "url": "https://sketchfab.com/3d-models/gta-v-claude-mod-f4a9feb830f841bf841f6c5c6f55e648",
+        "license": "CC BY 4.0"
+      },
+      "triangles": 22549,
+      "height_m": 1.78,
+      "floor_min_y_m": 0.0,
+      "eye_height_m": 1.6434,
+      "hips_height_m": 0.9491,
+      "shoulder_height_m": 1.4091,
+      "arm_lengths_m": {
+        "upper": 0.2641,
+        "forearm": 0.2497
+      },
+      "leg_lengths_m": {
+        "thigh": 0.3916,
+        "calf": 0.3978
+      },
+      "head_meshes": [
+        "driver_hair",
+        "driver_head"
+      ],
+      "bone_axes": {
+        "character_space": "glTF +Y up, facing -Z, right = +X, left = -X; origin (0,0,0) on floor between feet",
+        "leftHandForward": [
+          -0.7046,
+          -0.7024,
+          -0.1007
+        ],
+        "leftHandPalm": [
+          0.6933,
+          -0.6513,
+          -0.3083
+        ],
+        "rightHandForward": [
+          0.7046,
+          -0.7024,
+          -0.1009
+        ],
+        "rightHandPalm": [
+          -0.6934,
+          -0.6514,
+          -0.3081
+        ],
+        "rest_world_axes": {
+          "hips": {
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              -0.0,
+              -1.0
+            ],
+            "z": [
+              -0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "spine": {
+            "x": [
+              0.0,
+              0.9955,
+              0.0951
+            ],
+            "y": [
+              -0.0002,
+              0.0951,
+              -0.9955
+            ],
+            "z": [
+              -1.0,
+              -0.0,
+              0.0002
+            ]
+          },
+          "chest": {
+            "x": [
+              -0.0,
+              0.9999,
+              -0.0124
+            ],
+            "y": [
+              -0.0002,
+              -0.0124,
+              -0.9999
+            ],
+            "z": [
+              -1.0,
+              -0.0,
+              0.0002
+            ]
+          },
+          "head": {
+            "x": [
+              -0.0,
+              1.0,
+              0.0088
+            ],
+            "y": [
+              -0.0002,
+              0.0088,
+              -1.0
+            ],
+            "z": [
+              -1.0,
+              -0.0,
+              0.0002
+            ]
+          },
+          "leftUpperArm": {
+            "x": [
+              -0.5441,
+              -0.8387,
+              0.0241
+            ],
+            "y": [
+              -0.0132,
+              -0.0201,
+              -0.9997
+            ],
+            "z": [
+              0.8389,
+              -0.5443,
+              -0.0001
+            ]
+          },
+          "leftForearm": {
+            "x": [
+              -0.5434,
+              -0.8377,
+              -0.0549
+            ],
+            "y": [
+              0.0297,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              -0.5442,
+              -0.0001
+            ]
+          },
+          "leftHand": {
+            "x": [
+              -0.5434,
+              -0.8377,
+              -0.0549
+            ],
+            "y": [
+              0.0297,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              -0.5442,
+              -0.0001
+            ]
+          },
+          "rightUpperArm": {
+            "x": [
+              0.5441,
+              -0.8387,
+              0.0239
+            ],
+            "y": [
+              0.0129,
+              -0.0201,
+              -0.9997
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              -0.0001
+            ]
+          },
+          "rightForearm": {
+            "x": [
+              0.5435,
+              -0.8376,
+              -0.0551
+            ],
+            "y": [
+              -0.0301,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              -0.0001
+            ]
+          },
+          "rightHand": {
+            "x": [
+              0.5435,
+              -0.8376,
+              -0.055
+            ],
+            "y": [
+              -0.0301,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              -0.0001
+            ]
+          },
+          "leftThigh": {
+            "x": [
+              -0.0771,
+              -0.9962,
+              0.0416
+            ],
+            "y": [
+              -0.0422,
+              -0.0384,
+              -0.9984
+            ],
+            "z": [
+              0.9961,
+              -0.0787,
+              -0.039
+            ]
+          },
+          "leftCalf": {
+            "x": [
+              -0.0752,
+              -0.9937,
+              0.0834
+            ],
+            "y": [
+              -0.0453,
+              -0.0801,
+              -0.9958
+            ],
+            "z": [
+              0.9961,
+              -0.0787,
+              -0.039
+            ]
+          },
+          "leftFoot": {
+            "x": [
+              -0.0372,
+              -0.3104,
+              -0.9499
+            ],
+            "y": [
+              -0.0121,
+              0.9506,
+              -0.3102
+            ],
+            "z": [
+              0.9992,
+              -0.0,
+              -0.0392
+            ]
+          },
+          "rightThigh": {
+            "x": [
+              0.0771,
+              -0.9962,
+              0.0416
+            ],
+            "y": [
+              0.0422,
+              -0.0384,
+              -0.9984
+            ],
+            "z": [
+              0.9961,
+              0.0787,
+              0.039
+            ]
+          },
+          "rightCalf": {
+            "x": [
+              0.0752,
+              -0.9937,
+              0.0834
+            ],
+            "y": [
+              0.0453,
+              -0.0801,
+              -0.9958
+            ],
+            "z": [
+              0.9961,
+              0.0787,
+              0.039
+            ]
+          },
+          "rightFoot": {
+            "x": [
+              0.0372,
+              -0.3104,
+              -0.9499
+            ],
+            "y": [
+              0.0121,
+              0.9506,
+              -0.3102
+            ],
+            "z": [
+              0.9992,
+              0.0,
+              0.0392
+            ]
+          }
+        },
+        "local_aim_axis": {
+          "leftUpperArm_to_forearm": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "leftForearm_to_hand": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "leftHand_to_middleFinger": [
+            0.9768,
+            0.0472,
+            -0.2088
+          ],
+          "rightUpperArm_to_forearm": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "rightForearm_to_hand": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "rightHand_to_middleFinger": [
+            0.9768,
+            0.0472,
+            0.2088
+          ],
+          "leftThigh_to_calf": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "leftCalf_to_foot": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "rightThigh_to_calf": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "rightCalf_to_foot": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_palm_notes": "leftHandForward/Palm and rightHandForward/Palm are unit vectors in character root space (glTF +Y up, -Z forward, +X right) at rest pose. Arms hang down-outward in A-pose; palms face inward toward torso (+X for left hand, -X for right hand); thumbs point forward (-Z)."
+      },
+      "bones": {
+        "hips": "SKEL_ROOT",
+        "pelvis": "SKEL_Pelvis",
+        "spine": "SKEL_Spine0",
+        "spine1": "SKEL_Spine1",
+        "spine2": "SKEL_Spine2",
+        "chest": "SKEL_Spine3",
+        "neck": "SKEL_Neck_1",
+        "head": "SKEL_Head",
+        "leftShoulder": "SKEL_L_Clavicle",
+        "leftUpperArm": "SKEL_L_UpperArm",
+        "leftForearm": "SKEL_L_Forearm",
+        "leftHand": "SKEL_L_Hand",
+        "rightShoulder": "SKEL_R_Clavicle",
+        "rightUpperArm": "SKEL_R_UpperArm",
+        "rightForearm": "SKEL_R_Forearm",
+        "rightHand": "SKEL_R_Hand",
+        "leftThigh": "SKEL_L_Thigh",
+        "leftCalf": "SKEL_L_Calf",
+        "leftFoot": "SKEL_L_Foot",
+        "leftToe": "SKEL_L_Toe0",
+        "rightThigh": "SKEL_R_Thigh",
+        "rightCalf": "SKEL_R_Calf",
+        "rightFoot": "SKEL_R_Foot",
+        "rightToe": "SKEL_R_Toe0",
+        "leftFingers": [
+          "SKEL_L_Finger00",
+          "SKEL_L_Finger01",
+          "SKEL_L_Finger02",
+          "SKEL_L_Finger10",
+          "SKEL_L_Finger11",
+          "SKEL_L_Finger12",
+          "SKEL_L_Finger20",
+          "SKEL_L_Finger21",
+          "SKEL_L_Finger22",
+          "SKEL_L_Finger30",
+          "SKEL_L_Finger31",
+          "SKEL_L_Finger32",
+          "SKEL_L_Finger40",
+          "SKEL_L_Finger41",
+          "SKEL_L_Finger42"
+        ],
+        "rightFingers": [
+          "SKEL_R_Finger00",
+          "SKEL_R_Finger01",
+          "SKEL_R_Finger02",
+          "SKEL_R_Finger10",
+          "SKEL_R_Finger11",
+          "SKEL_R_Finger12",
+          "SKEL_R_Finger20",
+          "SKEL_R_Finger21",
+          "SKEL_R_Finger22",
+          "SKEL_R_Finger30",
+          "SKEL_R_Finger31",
+          "SKEL_R_Finger32",
+          "SKEL_R_Finger40",
+          "SKEL_R_Finger41",
+          "SKEL_R_Finger42"
+        ]
+      }
+    },
+    {
+      "id": "cj",
+      "name": "CJ",
+      "file": "assets/drivers/cj/cj.glb",
+      "source_file": "assets/drivers/gta_v_mod_-_carl_cj_johnson.glb",
+      "credit": {
+        "title": "GTA V (Mod) - Carl \"CJ\" Johnson",
+        "author": "Zorg_Sinister",
+        "url": "https://sketchfab.com/3d-models/gta-v-mod-carl-cj-johnson-a539732c028d43b7be32977630b26250",
+        "license": "CC BY 4.0"
+      },
+      "triangles": 45535,
+      "height_m": 1.78,
+      "floor_min_y_m": 0.0,
+      "eye_height_m": 1.6669,
+      "hips_height_m": 0.9578,
+      "shoulder_height_m": 1.4232,
+      "arm_lengths_m": {
+        "upper": 0.2672,
+        "forearm": 0.2526
+      },
+      "leg_lengths_m": {
+        "thigh": 0.3962,
+        "calf": 0.4024
+      },
+      "head_meshes": [
+        "driver_hair",
+        "driver_head",
+        "driver_head_eyes",
+        "driver_head_mouth"
+      ],
+      "bone_axes": {
+        "character_space": "glTF +Y up, facing -Z, right = +X, left = -X; origin (0,0,0) on floor between feet",
+        "leftHandForward": [
+          -0.7046,
+          -0.7024,
+          -0.1007
+        ],
+        "leftHandPalm": [
+          0.6933,
+          -0.6513,
+          -0.3084
+        ],
+        "rightHandForward": [
+          0.7046,
+          -0.7024,
+          -0.1009
+        ],
+        "rightHandPalm": [
+          -0.6934,
+          -0.6514,
+          -0.3081
+        ],
+        "rest_world_axes": {
+          "hips": {
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              -0.0,
+              -1.0
+            ],
+            "z": [
+              -0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "spine": {
+            "x": [
+              0.0,
+              0.9955,
+              0.0951
+            ],
+            "y": [
+              -0.0002,
+              0.0951,
+              -0.9955
+            ],
+            "z": [
+              -1.0,
+              -0.0,
+              0.0002
+            ]
+          },
+          "chest": {
+            "x": [
+              -0.0,
+              0.9999,
+              -0.0124
+            ],
+            "y": [
+              -0.0002,
+              -0.0124,
+              -0.9999
+            ],
+            "z": [
+              -1.0,
+              -0.0,
+              0.0002
+            ]
+          },
+          "head": {
+            "x": [
+              -0.0,
+              1.0,
+              0.0088
+            ],
+            "y": [
+              -0.0002,
+              0.0088,
+              -1.0
+            ],
+            "z": [
+              -1.0,
+              -0.0,
+              0.0002
+            ]
+          },
+          "leftUpperArm": {
+            "x": [
+              -0.5441,
+              -0.8387,
+              0.0241
+            ],
+            "y": [
+              -0.0132,
+              -0.0201,
+              -0.9997
+            ],
+            "z": [
+              0.8389,
+              -0.5443,
+              -0.0001
+            ]
+          },
+          "leftForearm": {
+            "x": [
+              -0.5434,
+              -0.8377,
+              -0.0549
+            ],
+            "y": [
+              0.0297,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              -0.5442,
+              -0.0001
+            ]
+          },
+          "leftHand": {
+            "x": [
+              -0.5434,
+              -0.8377,
+              -0.0549
+            ],
+            "y": [
+              0.0297,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              -0.5442,
+              -0.0001
+            ]
+          },
+          "rightUpperArm": {
+            "x": [
+              0.5441,
+              -0.8387,
+              0.0239
+            ],
+            "y": [
+              0.0129,
+              -0.0201,
+              -0.9997
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              -0.0001
+            ]
+          },
+          "rightForearm": {
+            "x": [
+              0.5435,
+              -0.8376,
+              -0.0551
+            ],
+            "y": [
+              -0.0301,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              -0.0001
+            ]
+          },
+          "rightHand": {
+            "x": [
+              0.5435,
+              -0.8376,
+              -0.055
+            ],
+            "y": [
+              -0.0301,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              -0.0001
+            ]
+          },
+          "leftThigh": {
+            "x": [
+              -0.0771,
+              -0.9962,
+              0.0416
+            ],
+            "y": [
+              -0.0422,
+              -0.0384,
+              -0.9984
+            ],
+            "z": [
+              0.9961,
+              -0.0787,
+              -0.039
+            ]
+          },
+          "leftCalf": {
+            "x": [
+              -0.0752,
+              -0.9937,
+              0.0834
+            ],
+            "y": [
+              -0.0453,
+              -0.0801,
+              -0.9958
+            ],
+            "z": [
+              0.9961,
+              -0.0787,
+              -0.039
+            ]
+          },
+          "leftFoot": {
+            "x": [
+              -0.0372,
+              -0.3104,
+              -0.9499
+            ],
+            "y": [
+              -0.0121,
+              0.9506,
+              -0.3102
+            ],
+            "z": [
+              0.9992,
+              -0.0,
+              -0.0392
+            ]
+          },
+          "rightThigh": {
+            "x": [
+              0.0771,
+              -0.9962,
+              0.0416
+            ],
+            "y": [
+              0.0422,
+              -0.0384,
+              -0.9984
+            ],
+            "z": [
+              0.9961,
+              0.0787,
+              0.039
+            ]
+          },
+          "rightCalf": {
+            "x": [
+              0.0752,
+              -0.9937,
+              0.0834
+            ],
+            "y": [
+              0.0453,
+              -0.0801,
+              -0.9958
+            ],
+            "z": [
+              0.9961,
+              0.0787,
+              0.039
+            ]
+          },
+          "rightFoot": {
+            "x": [
+              0.0372,
+              -0.3104,
+              -0.9499
+            ],
+            "y": [
+              0.0121,
+              0.9506,
+              -0.3102
+            ],
+            "z": [
+              0.9992,
+              0.0,
+              0.0392
+            ]
+          }
+        },
+        "local_aim_axis": {
+          "leftUpperArm_to_forearm": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "leftForearm_to_hand": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "leftHand_to_middleFinger": [
+            0.9768,
+            0.0472,
+            -0.2088
+          ],
+          "rightUpperArm_to_forearm": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "rightForearm_to_hand": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "rightHand_to_middleFinger": [
+            0.9768,
+            0.0472,
+            0.2088
+          ],
+          "leftThigh_to_calf": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "leftCalf_to_foot": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "rightThigh_to_calf": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "rightCalf_to_foot": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_palm_notes": "leftHandForward/Palm and rightHandForward/Palm are unit vectors in character root space (glTF +Y up, -Z forward, +X right) at rest pose. Arms hang down-outward in A-pose; palms face inward toward torso (+X for left hand, -X for right hand); thumbs point forward (-Z)."
+      },
+      "bones": {
+        "hips": "SKEL_ROOT",
+        "pelvis": "SKEL_Pelvis",
+        "spine": "SKEL_Spine0",
+        "spine1": "SKEL_Spine1",
+        "spine2": "SKEL_Spine2",
+        "chest": "SKEL_Spine3",
+        "neck": "SKEL_Neck_1",
+        "head": "SKEL_Head",
+        "leftShoulder": "SKEL_L_Clavicle",
+        "leftUpperArm": "SKEL_L_UpperArm",
+        "leftForearm": "SKEL_L_Forearm",
+        "leftHand": "SKEL_L_Hand",
+        "rightShoulder": "SKEL_R_Clavicle",
+        "rightUpperArm": "SKEL_R_UpperArm",
+        "rightForearm": "SKEL_R_Forearm",
+        "rightHand": "SKEL_R_Hand",
+        "leftThigh": "SKEL_L_Thigh",
+        "leftCalf": "SKEL_L_Calf",
+        "leftFoot": "SKEL_L_Foot",
+        "leftToe": "SKEL_L_Toe0",
+        "rightThigh": "SKEL_R_Thigh",
+        "rightCalf": "SKEL_R_Calf",
+        "rightFoot": "SKEL_R_Foot",
+        "rightToe": "SKEL_R_Toe0",
+        "leftFingers": [
+          "SKEL_L_Finger00",
+          "SKEL_L_Finger01",
+          "SKEL_L_Finger02",
+          "SKEL_L_Finger10",
+          "SKEL_L_Finger11",
+          "SKEL_L_Finger12",
+          "SKEL_L_Finger20",
+          "SKEL_L_Finger21",
+          "SKEL_L_Finger22",
+          "SKEL_L_Finger30",
+          "SKEL_L_Finger31",
+          "SKEL_L_Finger32",
+          "SKEL_L_Finger40",
+          "SKEL_L_Finger41",
+          "SKEL_L_Finger42"
+        ],
+        "rightFingers": [
+          "SKEL_R_Finger00",
+          "SKEL_R_Finger01",
+          "SKEL_R_Finger02",
+          "SKEL_R_Finger10",
+          "SKEL_R_Finger11",
+          "SKEL_R_Finger12",
+          "SKEL_R_Finger20",
+          "SKEL_R_Finger21",
+          "SKEL_R_Finger22",
+          "SKEL_R_Finger30",
+          "SKEL_R_Finger31",
+          "SKEL_R_Finger32",
+          "SKEL_R_Finger40",
+          "SKEL_R_Finger41",
+          "SKEL_R_Finger42"
+        ]
+      }
+    },
+    {
+      "id": "tommy_vercetti",
+      "name": "Tommy Vercetti",
+      "file": "assets/drivers/tommy_vercetti/tommy_vercetti.glb",
+      "source_file": "assets/drivers/gta_v_mod_-_tommy_vercetti.glb",
+      "credit": {
+        "title": "GTA V (Mod) - Tommy Vercetti",
+        "author": "Zorg_Sinister",
+        "url": "https://sketchfab.com/3d-models/gta-v-mod-tommy-vercetti-6497682069b84f9688d53053add0b0a8",
+        "license": "CC BY 4.0"
+      },
+      "triangles": 20887,
+      "height_m": 1.78,
+      "floor_min_y_m": 0.0,
+      "eye_height_m": 1.6542,
+      "hips_height_m": 0.9547,
+      "shoulder_height_m": 1.4181,
+      "arm_lengths_m": {
+        "upper": 0.2661,
+        "forearm": 0.2515
+      },
+      "leg_lengths_m": {
+        "thigh": 0.3945,
+        "calf": 0.4008
+      },
+      "head_meshes": [
+        "driver_hair",
+        "driver_head"
+      ],
+      "bone_axes": {
+        "character_space": "glTF +Y up, facing -Z, right = +X, left = -X; origin (0,0,0) on floor between feet",
+        "leftHandForward": [
+          -0.7046,
+          -0.7024,
+          -0.1008
+        ],
+        "leftHandPalm": [
+          0.6934,
+          -0.6513,
+          -0.3082
+        ],
+        "rightHandForward": [
+          0.7046,
+          -0.7024,
+          -0.1008
+        ],
+        "rightHandPalm": [
+          -0.6934,
+          -0.6513,
+          -0.3082
+        ],
+        "rest_world_axes": {
+          "hips": {
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "z": [
+              -0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "spine": {
+            "x": [
+              0.0,
+              0.9955,
+              0.0951
+            ],
+            "y": [
+              0.0,
+              0.0951,
+              -0.9955
+            ],
+            "z": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "chest": {
+            "x": [
+              0.0,
+              0.9999,
+              -0.0124
+            ],
+            "y": [
+              0.0,
+              -0.0124,
+              -0.9999
+            ],
+            "z": [
+              -1.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "head": {
+            "x": [
+              0.0,
+              1.0,
+              0.0088
+            ],
+            "y": [
+              -0.0,
+              0.0088,
+              -1.0
+            ],
+            "z": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "leftUpperArm": {
+            "x": [
+              -0.5441,
+              -0.8387,
+              0.024
+            ],
+            "y": [
+              -0.0131,
+              -0.0201,
+              -0.9997
+            ],
+            "z": [
+              0.8389,
+              -0.5443,
+              -0.0
+            ]
+          },
+          "leftForearm": {
+            "x": [
+              -0.5434,
+              -0.8376,
+              -0.055
+            ],
+            "y": [
+              0.0299,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              -0.5443,
+              -0.0
+            ]
+          },
+          "leftHand": {
+            "x": [
+              -0.5434,
+              -0.8376,
+              -0.055
+            ],
+            "y": [
+              0.0299,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              -0.5443,
+              0.0
+            ]
+          },
+          "rightUpperArm": {
+            "x": [
+              0.5441,
+              -0.8387,
+              0.024
+            ],
+            "y": [
+              0.0131,
+              -0.0201,
+              -0.9997
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              0.0
+            ]
+          },
+          "rightForearm": {
+            "x": [
+              0.5434,
+              -0.8376,
+              -0.055
+            ],
+            "y": [
+              -0.0299,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              -0.0
+            ]
+          },
+          "rightHand": {
+            "x": [
+              0.5434,
+              -0.8376,
+              -0.055
+            ],
+            "y": [
+              -0.0299,
+              0.0461,
+              -0.9985
+            ],
+            "z": [
+              0.8389,
+              0.5443,
+              0.0
+            ]
+          },
+          "leftThigh": {
+            "x": [
+              -0.0771,
+              -0.9962,
+              0.0416
+            ],
+            "y": [
+              -0.0422,
+              -0.0384,
+              -0.9984
+            ],
+            "z": [
+              0.9961,
+              -0.0787,
+              -0.039
+            ]
+          },
+          "leftCalf": {
+            "x": [
+              -0.0752,
+              -0.9937,
+              0.0834
+            ],
+            "y": [
+              -0.0453,
+              -0.0801,
+              -0.9958
+            ],
+            "z": [
+              0.9961,
+              -0.0787,
+              -0.039
+            ]
+          },
+          "leftFoot": {
+            "x": [
+              -0.0372,
+              -0.3104,
+              -0.9499
+            ],
+            "y": [
+              -0.0121,
+              0.9506,
+              -0.3102
+            ],
+            "z": [
+              0.9992,
+              -0.0,
+              -0.0392
+            ]
+          },
+          "rightThigh": {
+            "x": [
+              0.0771,
+              -0.9962,
+              0.0416
+            ],
+            "y": [
+              0.0422,
+              -0.0384,
+              -0.9984
+            ],
+            "z": [
+              0.9961,
+              0.0787,
+              0.039
+            ]
+          },
+          "rightCalf": {
+            "x": [
+              0.0752,
+              -0.9937,
+              0.0834
+            ],
+            "y": [
+              0.0453,
+              -0.0801,
+              -0.9958
+            ],
+            "z": [
+              0.9961,
+              0.0787,
+              0.039
+            ]
+          },
+          "rightFoot": {
+            "x": [
+              0.0372,
+              -0.3104,
+              -0.9499
+            ],
+            "y": [
+              0.0121,
+              0.9506,
+              -0.3102
+            ],
+            "z": [
+              0.9992,
+              0.0,
+              0.0392
+            ]
+          }
+        },
+        "local_aim_axis": {
+          "leftUpperArm_to_forearm": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "leftForearm_to_hand": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "leftHand_to_middleFinger": [
+            0.9768,
+            0.0472,
+            -0.2088
+          ],
+          "rightUpperArm_to_forearm": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "rightForearm_to_hand": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "rightHand_to_middleFinger": [
+            0.9768,
+            0.0472,
+            0.2088
+          ],
+          "leftThigh_to_calf": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "leftCalf_to_foot": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "rightThigh_to_calf": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "rightCalf_to_foot": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_palm_notes": "leftHandForward/Palm and rightHandForward/Palm are unit vectors in character root space (glTF +Y up, -Z forward, +X right) at rest pose. Arms hang down-outward in A-pose; palms face inward toward torso (+X for left hand, -X for right hand); thumbs point forward (-Z)."
+      },
+      "bones": {
+        "hips": "SKEL_ROOT",
+        "pelvis": "SKEL_Pelvis",
+        "spine": "SKEL_Spine0",
+        "spine1": "SKEL_Spine1",
+        "spine2": "SKEL_Spine2",
+        "chest": "SKEL_Spine3",
+        "neck": "SKEL_Neck_1",
+        "head": "SKEL_Head",
+        "leftShoulder": "SKEL_L_Clavicle",
+        "leftUpperArm": "SKEL_L_UpperArm",
+        "leftForearm": "SKEL_L_Forearm",
+        "leftHand": "SKEL_L_Hand",
+        "rightShoulder": "SKEL_R_Clavicle",
+        "rightUpperArm": "SKEL_R_UpperArm",
+        "rightForearm": "SKEL_R_Forearm",
+        "rightHand": "SKEL_R_Hand",
+        "leftThigh": "SKEL_L_Thigh",
+        "leftCalf": "SKEL_L_Calf",
+        "leftFoot": "SKEL_L_Foot",
+        "leftToe": "SKEL_L_Toe0",
+        "rightThigh": "SKEL_R_Thigh",
+        "rightCalf": "SKEL_R_Calf",
+        "rightFoot": "SKEL_R_Foot",
+        "rightToe": "SKEL_R_Toe0",
+        "leftFingers": [
+          "SKEL_L_Finger00",
+          "SKEL_L_Finger01",
+          "SKEL_L_Finger02",
+          "SKEL_L_Finger10",
+          "SKEL_L_Finger11",
+          "SKEL_L_Finger12",
+          "SKEL_L_Finger20",
+          "SKEL_L_Finger21",
+          "SKEL_L_Finger22",
+          "SKEL_L_Finger30",
+          "SKEL_L_Finger31",
+          "SKEL_L_Finger32",
+          "SKEL_L_Finger40",
+          "SKEL_L_Finger41",
+          "SKEL_L_Finger42"
+        ],
+        "rightFingers": [
+          "SKEL_R_Finger00",
+          "SKEL_R_Finger01",
+          "SKEL_R_Finger02",
+          "SKEL_R_Finger10",
+          "SKEL_R_Finger11",
+          "SKEL_R_Finger12",
+          "SKEL_R_Finger20",
+          "SKEL_R_Finger21",
+          "SKEL_R_Finger22",
+          "SKEL_R_Finger30",
+          "SKEL_R_Finger31",
+          "SKEL_R_Finger32",
+          "SKEL_R_Finger40",
+          "SKEL_R_Finger41",
+          "SKEL_R_Finger42"
+        ]
+      }
+    }
+  ],
+  "cars": {
+    "logan": {
+      "steering_wheel_radius_m": 0.1869,
+      "steering_wheel_axis_offset_m": 0.0032,
+      "backrest_recline_deg": 17,
+      "driver_scale": 0.92,
+      "driver_eye": [
+        -0.333,
+        1.235,
+        -0.015
+      ],
+      "shifter_knob": [
+        0.0321,
+        0.688,
+        -0.5223
+      ],
+      "seat_hips": [
+        -0.333,
+        0.628,
+        -0.082
+      ],
+      "pedal_left": [
+        -0.43,
+        0.4,
+        -0.7
+      ],
+      "pedal_right": [
+        -0.22,
+        0.4,
+        -0.7
+      ]
+    },
+    "megane": {
+      "steering_wheel_radius_m": 0.1992,
+      "steering_wheel_axis_offset_m": 0.0319,
+      "backrest_recline_deg": 26,
+      "driver_scale": 0.87,
+      "driver_eye": [
+        -0.3362,
+        1.105,
+        0.045
+      ],
+      "shifter_knob": [
+        0.0018,
+        0.609,
+        -0.3594
+      ],
+      "seat_hips": [
+        -0.3362,
+        0.545,
+        -0.065
+      ],
+      "pedal_left": [
+        -0.44,
+        0.32,
+        -0.66
+      ],
+      "pedal_right": [
+        -0.23,
+        0.32,
+        -0.66
+      ]
+    },
+    "focus": {
+      "steering_wheel_radius_m": 0.1622,
+      "steering_wheel_axis_offset_m": 0.0,
+      "backrest_recline_deg": 16,
+      "driver_scale": 0.9,
+      "driver_eye": [
+        -0.4055,
+        1.18,
+        -0.105
+      ],
+      "shifter_knob": [
+        -0.0315,
+        0.59,
+        -0.5358
+      ],
+      "seat_hips": [
+        -0.4055,
+        0.585,
+        -0.185
+      ],
+      "pedal_left": [
+        -0.50,
+        0.43,
+        -0.75
+      ],
+      "pedal_right": [
+        -0.30,
+        0.43,
+        -0.75
+      ]
+    },
+    "mazda3": {
+      "steering_wheel_radius_m": 0.2109,
+      "steering_wheel_axis_offset_m": -0.0005,
+      "backrest_recline_deg": 22,
+      "driver_scale": 0.91,
+      "driver_eye": [
+        -0.3744,
+        1.175,
+        0.085
+      ],
+      "shifter_knob": [
+        -0.0355,
+        0.725,
+        -0.398
+      ],
+      "seat_hips": [
+        -0.3744,
+        0.585,
+        -0.005
+      ],
+      "pedal_left": [
+        -0.47,
+        0.33,
+        -0.63
+      ],
+      "pedal_right": [
+        -0.26,
+        0.33,
+        -0.63
+      ]
+    },
+    "logan_police": {
+      "steering_wheel_radius_m": 0.1869,
+      "steering_wheel_axis_offset_m": 0.0032,
+      "backrest_recline_deg": 17,
+      "driver_scale": 0.92,
+      "driver_eye": [
+        -0.3112,
+        1.205,
+        -0.05
+      ],
+      "shifter_knob": [
+        0.03,
+        0.658,
+        -0.5756
+      ],
+      "seat_hips": [
+        -0.3112,
+        0.598,
+        -0.118
+      ],
+      "pedal_left": [
+        -0.405,
+        0.37,
+        -0.735
+      ],
+      "pedal_right": [
+        -0.205,
+        0.37,
+        -0.735
+      ]
+    },
+    "logan_race": {
+      "steering_wheel_radius_m": 0.168,
+      "steering_wheel_axis_offset_m": 0.0042,
+      "backrest_recline_deg": 22,
+      "driver_scale": 0.89,
+      "driver_eye": [
+        -0.3398,
+        1.16,
+        -0.005
+      ],
+      "shifter_knob": [
+        0.0004,
+        0.665,
+        -0.371
+      ],
+      "seat_hips": [
+        -0.3398,
+        0.58,
+        -0.085
+      ],
+      "pedal_left": [
+        -0.435,
+        0.34,
+        -0.68
+      ],
+      "pedal_right": [
+        -0.235,
+        0.34,
+        -0.68
+      ]
+    }
+  }
+}

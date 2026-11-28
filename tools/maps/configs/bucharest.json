@@ -1,0 +1,48 @@
+{
+  "osm": "/home/test/Desktop/DailyDriverRacing/assets/downloads/bucharest-osm/unirii.json",
+  "bbox": [
+    44.4185,
+    26.08,
+    44.4385,
+    26.117
+  ],
+  "out_dir": "/home/test/Desktop/DailyDriverRacing/assets/maps/bucharest",
+  "name": "bucharest",
+  "polyhaven": "/home/test/Desktop/DailyDriverRacing/assets/downloads/polyhaven-1k",
+  "facades": "/home/test/Desktop/DailyDriverRacing/assets/downloads/facades",
+  "spawn_ways": [
+    [
+      "Bulevardul Unirii",
+      0.5
+    ],
+    [
+      "Bulevardul Libertății",
+      0.5
+    ],
+    [
+      "Splaiul Independenței",
+      0.25
+    ],
+    [
+      "Bulevardul Carol I",
+      0.5
+    ],
+    [
+      "Calea Victoriei",
+      0.5
+    ],
+    [
+      "Bulevardul Regina Maria",
+      0.5
+    ]
+  ],
+  "grass_diffuse": "/home/test/Desktop/DailyDriverRacing/assets/downloads/generated-tex/grass_green_diff_1k.jpg",
+  "osm_extra": "/home/test/Desktop/DailyDriverRacing/assets/downloads/bucharest-osm/unirii_extra.json",
+  "old_town": [
+    44.431,
+    26.101,
+    380
+  ],
+  "tree_impostor": "/home/test/Desktop/DailyDriverRacing/assets/downloads/generated-tex/tree_impostor.png",
+  "photo_facades": "/home/test/Desktop/DailyDriverRacing/assets/downloads/photo-facades"
+}
