@@ -172,6 +172,11 @@ export class Minimap {
   private route: { x: ArrayLike<number>; z: ArrayLike<number>; n: number } | null = null;
   private markers: MapMarker[] = [];
   private blink = 0;
+  private redrawAccum = 1;
+  private readonly tmpR = new Set<number>();
+  private readonly tmpB = new Set<number>();
+  private readonly tmpW = new Set<number>();
+  private readonly tmpP = new Set<number>();
 
   /** Race loop to draw over the map (null = none). */
   setRoute(route: { x: ArrayLike<number>; z: ArrayLike<number>; n: number } | null): void {
@@ -207,6 +212,7 @@ export class Minimap {
 
   show(on: boolean): void {
     this.root.style.display = on && this.visible && (this.image || this.radar) ? "" : "none";
+    if (on) this.redrawAccum = 1;
   }
 
   toggle(): void {
@@ -217,8 +223,14 @@ export class Minimap {
   /** x, z in metres; heading = direction of travel in radians (0 = north/-Z, positive = turning left). */
   update(x: number, z: number, heading: number, speedKmh: number, dt: number): void {
     if ((!this.image && !this.radar) || this.root.style.display === "none") return;
+    this.blink += dt;
+    this.redrawAccum += dt;
+    // 30 Hz radar redraws stay visually smooth while saving 2-4x 2D canvas work on 60-120 Hz screens.
+    if (this.redrawAccum < 1 / 30) return;
+    const stepDt = this.redrawAccum;
+    this.redrawAccum = 0;
     const want = THREE.MathUtils.clamp(1.6 - speedKmh / 120, 0.7, 1.6);
-    this.zoom += (want - this.zoom) * Math.min(1, dt * 2);
+    this.zoom += (want - this.zoom) * Math.min(1, stepDt * 2);
     const { ctx, cv } = this;
     const S = cv.width;
     ctx.save();
@@ -241,7 +253,7 @@ export class Minimap {
       ctx.drawImage(im.canvas, -(x - im.x0) * ppmX, -(z - im.z0) * ppmZ);
     }
     ctx.restore();
-    this.drawRace(x, z, heading, dt);
+    this.drawRace(x, z, heading);
     // car arrow
     ctx.save();
     ctx.translate(S / 2, S / 2 + S * 0.12);
@@ -282,7 +294,7 @@ export class Minimap {
   }
 
   /** Race loop and car blips, in the same frame as the map; blips off the radar sit on the rim. */
-  private drawRace(x: number, z: number, heading: number, dt: number): void {
+  private drawRace(x: number, z: number, heading: number): void {
     const { ctx, cv } = this;
     const S = cv.width;
     const k = this.zoom;
@@ -328,7 +340,6 @@ export class Minimap {
       ctx.restore();
     }
     if (!this.markers.length) return;
-    this.blink += dt;
     const flash = Math.floor(this.blink * 4) % 2 === 0;
     const rim = S / 2 - 9;
     for (const m of this.markers) {
@@ -372,41 +383,64 @@ export class Minimap {
     const ctx = this.ctx;
     const k = this.zoom;
     const reach = viewM * 0.85;
-    const r = { r: new Set<number>(), b: new Set<number>(), w: new Set<number>(), p: new Set<number>() };
+    const rR = this.tmpR;
+    const rB = this.tmpB;
+    const rW = this.tmpW;
+    const rP = this.tmpP;
+    rR.clear();
+    rB.clear();
+    rW.clear();
+    rP.clear();
     for (let cx = Math.floor((x - reach) / CELL); cx <= Math.floor((x + reach) / CELL); cx++)
       for (let cz = Math.floor((z - reach) / CELL); cz <= Math.floor((z + reach) / CELL); cz++) {
         const c = R.cells.get(`${cx},${cz}`);
         if (!c) continue;
-        c.r.forEach((i) => r.r.add(i));
-        c.b.forEach((i) => r.b.add(i));
-        c.w.forEach((i) => r.w.add(i));
-        c.p.forEach((i) => r.p.add(i));
+        for (let i = 0; i < c.r.length; i++) rR.add(c.r[i]);
+        for (let i = 0; i < c.b.length; i++) rB.add(c.b[i]);
+        for (let i = 0; i < c.w.length; i++) rW.add(c.w[i]);
+        for (let i = 0; i < c.p.length; i++) rP.add(c.p[i]);
       }
-    const path = (pts: number[], close: boolean) => {
+    const addPoly = (pts: number[]) => {
+      ctx.moveTo((pts[0] - x) * k, (pts[1] - z) * k);
+      for (let i = 2; i < pts.length; i += 2) ctx.lineTo((pts[i] - x) * k, (pts[i + 1] - z) * k);
+      ctx.closePath();
+    };
+    const path = (pts: number[]) => {
       ctx.beginPath();
       ctx.moveTo((pts[0] - x) * k, (pts[1] - z) * k);
       for (let i = 2; i < pts.length; i += 2) ctx.lineTo((pts[i] - x) * k, (pts[i + 1] - z) * k);
-      if (close) ctx.closePath();
     };
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
-    ctx.fillStyle = "#4f7a45";
-    r.p.forEach((i) => { path(R.data.parks[i], true); ctx.fill(); });
-    ctx.fillStyle = "#3f86c4";
-    r.w.forEach((i) => { path(R.data.water[i], true); ctx.fill(); });
-    ctx.fillStyle = "#56605a";
-    r.b.forEach((i) => { path(R.data.buildings[i], true); ctx.fill(); });
+    if (rP.size) {
+      ctx.fillStyle = "#4f7a45";
+      ctx.beginPath();
+      rP.forEach((i) => addPoly(R.data.parks[i]));
+      ctx.fill();
+    }
+    if (rW.size) {
+      ctx.fillStyle = "#3f86c4";
+      ctx.beginPath();
+      rW.forEach((i) => addPoly(R.data.water[i]));
+      ctx.fill();
+    }
+    if (rB.size) {
+      ctx.fillStyle = "#56605a";
+      ctx.beginPath();
+      rB.forEach((i) => addPoly(R.data.buildings[i]));
+      ctx.fill();
+    }
     // roads: dark casing first, then the light surface; main roads on top
-    const roads = [...r.r].map((i) => R.data.roads[i]).sort((a, b) => b[1] - a[1]);
+    const roads = [...rR].map((i) => R.data.roads[i]).sort((a, b) => b[1] - a[1]);
+    ctx.strokeStyle = "#1e2326";
     for (const [w, cls, pts] of roads) {
-      path(pts, false);
-      ctx.strokeStyle = "#1e2326";
+      path(pts);
       ctx.lineWidth = Math.max(2, w * k + 2.5);
       ctx.stroke();
       void cls;
     }
     for (const [w, cls, pts] of roads) {
-      path(pts, false);
+      path(pts);
       ctx.strokeStyle = cls === 0 ? "#f1f3f4" : cls === 1 ? "#d9dcde" : cls === 2 ? "#b9bec2" : "#9aa0a4";
       ctx.lineWidth = Math.max(1.2, w * k);
       ctx.stroke();

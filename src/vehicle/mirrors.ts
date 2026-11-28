@@ -26,9 +26,14 @@ const DEG = Math.PI / 180;
 
 interface Mirror {
   id: string;
+  slot: number;
+  slotCount: number;
   mesh: THREE.Mesh;
   mat: THREE.ShaderMaterial;
-  rt: THREE.WebGLRenderTarget;
+  rt: THREE.WebGLRenderTarget | null;
+  rtW: number;
+  rtH: number;
+  renderedOnce: boolean;
   cam: THREE.PerspectiveCamera;
   // car-local reflecting plane (adjusted) and glass outline (on the overlay mesh)
   center: THREE.Vector3;
@@ -46,6 +51,12 @@ const _m = new THREE.Matrix4();
 const BIAS = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
 
 let rendering = false; // no mirror inside a mirror pass
+let frameTick = 0;
+
+/** Call once per main animation frame so cockpit mirrors stagger across frames (1 pass/frame). */
+export function beginMirrorFrame(): void {
+  frameTick++;
+}
 
 // Dev-only handle for checking the mirror images from the console / playtests.
 const debug: { mirrors: Mirror[]; renderer: THREE.WebGLRenderer | null } = { mirrors: [], renderer: null };
@@ -53,9 +64,25 @@ if (import.meta.env.DEV) (window as unknown as { __DDR_MIRRORS__: typeof debug }
 
 export class CarMirrors {
   readonly mirrors: Mirror[] = [];
+  private active = false;
 
   constructor(def: CarDef, root: THREE.Object3D) {
-    for (const md of def.mirrors ?? []) this.mirrors.push(build(def, md, root));
+    const defs = def.mirrors ?? [];
+    defs.forEach((md, idx) => this.mirrors.push(build(def, md, root, idx, defs.length)));
+    this.setActive(false);
+  }
+
+  /** Enable live mirror passes (cockpit view); outside cockpit, hide overlay so the modelled glass shows at zero cost. */
+  setActive(on: boolean): void {
+    this.active = on;
+    for (const m of this.mirrors) {
+      m.mesh.visible = on;
+      if (on) m.renderedOnce = false;
+    }
+  }
+
+  get isActive(): boolean {
+    return this.active;
   }
 
   dispose(): void {
@@ -63,7 +90,7 @@ export class CarMirrors {
       m.mesh.removeFromParent();
       m.mesh.geometry.dispose();
       m.mat.dispose();
-      m.rt.dispose();
+      m.rt?.dispose();
     }
     this.mirrors.length = 0;
   }
@@ -75,7 +102,7 @@ function adjustedNormal(eye: THREE.Vector3, center: THREE.Vector3, out: THREE.Ve
   return out.clone().normalize().sub(din).normalize();
 }
 
-function build(def: CarDef, md: MirrorDef, root: THREE.Object3D): Mirror {
+function build(def: CarDef, md: MirrorDef, root: THREE.Object3D, slot: number, slotCount: number): Mirror {
   const center = new THREE.Vector3(...md.center);
   const glassN = new THREE.Vector3(...md.normal).normalize();
   const v0 = UP.clone().addScaledVector(glassN, -UP.dot(glassN)).normalize();
@@ -134,17 +161,13 @@ function build(def: CarDef, md: MirrorDef, root: THREE.Object3D): Mirror {
   const h = maxB - minB;
   const base = md.id === "C" ? 512 : 320;
   const res = base * THREE.MathUtils.clamp(tuning.num("mirrors.res", 1), 0.25, 2);
-  const rt = new THREE.WebGLRenderTarget(
-    Math.max(16, Math.round(w >= h ? res : (res * w) / h)),
-    Math.max(16, Math.round(w >= h ? (res * h) / w : res)),
-    { type: THREE.HalfFloatType },
-  );
-  rt.texture.generateMipmaps = false;
+  const rtW = Math.max(16, Math.round(w >= h ? res : (res * w) / h));
+  const rtH = Math.max(16, Math.round(w >= h ? (res * h) / w : res));
 
   const mat = new THREE.ShaderMaterial({
     name: `mirror_${md.id}`,
     uniforms: {
-      tDiffuse: { value: rt.texture },
+      tDiffuse: { value: null },
       textureMatrix: { value: new THREE.Matrix4() },
       tint: { value: TINT },
     },
@@ -174,7 +197,21 @@ function build(def: CarDef, md: MirrorDef, root: THREE.Object3D): Mirror {
   mesh.receiveShadow = false;
   root.add(mesh);
 
-  const mirror: Mirror = { id: md.id, mesh, mat, rt, cam: new THREE.PerspectiveCamera(), center, normal, outline };
+  const mirror: Mirror = {
+    id: md.id,
+    slot,
+    slotCount: Math.max(1, slotCount),
+    mesh,
+    mat,
+    rt: null,
+    rtW,
+    rtH,
+    renderedOnce: false,
+    cam: new THREE.PerspectiveCamera(),
+    center,
+    normal,
+    outline,
+  };
   if (import.meta.env.DEV) debug.mirrors.push(mirror);
   mesh.onBeforeRender = (renderer, scene, camera) => renderMirror(mirror, renderer, scene, camera);
   return mirror;
@@ -220,6 +257,15 @@ function renderMirror(m: Mirror, renderer: THREE.WebGLRenderer, scene: THREE.Sce
     .multiply(cam.projectionMatrix)
     .multiply(cam.matrixWorldInverse);
 
+  // Stagger mirror scene passes across frames (1 mirror renders per frame after initial warm-up).
+  if (m.renderedOnce && frameTick % m.slotCount !== m.slot) return;
+
+  if (!m.rt) {
+    m.rt = new THREE.WebGLRenderTarget(m.rtW, m.rtH, { type: THREE.HalfFloatType });
+    m.rt.texture.generateMipmaps = false;
+    m.mat.uniforms.tDiffuse.value = m.rt.texture;
+  }
+
   const prevTarget = renderer.getRenderTarget();
   const prevXr = renderer.xr.enabled;
   const prevShadow = renderer.shadowMap.autoUpdate;
@@ -232,6 +278,7 @@ function renderMirror(m: Mirror, renderer: THREE.WebGLRenderer, scene: THREE.Sce
     renderer.state.buffers.depth.setMask(true);
     if (renderer.autoClear === false) renderer.clear();
     renderer.render(scene, cam);
+    m.renderedOnce = true;
   } finally {
     m.mesh.visible = true;
     rendering = false;

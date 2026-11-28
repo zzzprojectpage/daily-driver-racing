@@ -345,6 +345,8 @@ export class AiCar {
   ) {
     const v = new Vehicle(R, world, def, ground, spawn, { carCollisions: true });
     v.traceOn = false;
+    v.rayInterval = 3;
+    v.rayPhase = Math.floor(rng() * 3);
     this.p = newParticipant(name, role, false, def, v);
     this.ctrl = aiControls(def);
     this.skill = role === "racer" ? 0.84 + rng() * 0.16 : 0.96 + rng() * 0.1;

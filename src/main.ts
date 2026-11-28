@@ -18,6 +18,7 @@ import { DriverManager, type DriverRig } from "./drivers/driver";
 import { RaceSession, DIFFICULTIES, POLICE_CAR, RACERS, type Difficulty } from "./race/session";
 import { TrafficSession } from "./race/traffic";
 import { TouchControls } from "./touch";
+import { beginMirrorFrame } from "./vehicle/mirrors";
 
 // ---- renderer ----
 const canvas = document.getElementById("game-canvas") as HTMLCanvasElement;
@@ -291,12 +292,18 @@ async function select(i: number): Promise<void> {
   const seq = ++selectSeq;
   index = ((i % cars.cars.length) + cars.cars.length) % cars.cars.length;
   const def = cars.cars[index];
-  const car = showroom.getCached(def.id) ?? (await showroom.loadCar(def));
+  let car = showroom.getCached(def.id);
+  if (!car) {
+    el.loading.textContent = `Loading ${def.name}…`;
+    el.loading.classList.remove("done");
+    car = await showroom.loadCar(def);
+  }
   if (seq !== selectSeq) return;
   showroom.select(def.id);
   specPanel(car.def);
   updateChaseLabel();
   await syncMountedDriver();
+  if (seq === selectSeq && !startingDrive) el.loading.classList.add("done");
 }
 
 // ---- show / drive mode switching ----
@@ -594,14 +601,6 @@ tuning.onChange((id) => {
     tuning.load().catch((e) => console.warn("[tuning] not loaded:", e));
     await select(0);
     el.loading.classList.add("done");
-    for (let i = 1; i < cars.cars.length; i++) {
-      await showroom.loadCar(cars.cars[i]);
-    }
-    if (driverManager) {
-      for (const d of driverManager.drivers) {
-        await driverManager.preload(d.id).catch((e) => console.warn(`[driver] preload ${d.id}:`, e));
-      }
-    }
   } catch (err) {
     console.error(err);
     el.loading.textContent = `Failed to load: ${String(err)}`;
@@ -633,6 +632,7 @@ renderer.setAnimationLoop(() => {
       minimap.update(p.x, p.z, p.yaw, p.speedKmh, dt);
     }
     if (drive) {
+      beginMirrorFrame();
       renderer.render(pad!.scene, drive.camera);
     } else {
       showroom.update(dt);

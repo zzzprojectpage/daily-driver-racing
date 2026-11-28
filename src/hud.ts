@@ -7,6 +7,9 @@ export class Hud {
   private rpmFill: HTMLElement;
   private hintEl: HTMLElement;
   private lastShown = -1;
+  private lastGear = "";
+  private lastRpm = -1;
+  private lastRed = false;
 
   constructor(parent: HTMLElement) {
     this.root = document.createElement("div");
@@ -40,10 +43,21 @@ export class Hud {
       this.speedEl.textContent = String(s);
       this.lastShown = s;
     }
-    this.gearEl.textContent = gear;
+    if (gear !== this.lastGear) {
+      this.gearEl.textContent = gear;
+      this.lastGear = gear;
+    }
     const frac = Math.min(1, Math.max(0, rpm / redline));
-    this.rpmFill.style.width = `${(frac * 100).toFixed(1)}%`;
-    this.rpmFill.classList.toggle("red", frac > 0.9);
+    const q = Math.round(frac * 200);
+    if (q !== this.lastRpm) {
+      this.rpmFill.style.transform = `scaleX(${(q / 200).toFixed(3)})`;
+      this.lastRpm = q;
+    }
+    const red = frac > 0.9;
+    if (red !== this.lastRed) {
+      this.rpmFill.classList.toggle("red", red);
+      this.lastRed = red;
+    }
   }
 
   destroy(): void {

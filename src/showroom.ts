@@ -11,6 +11,7 @@ export interface LoadedCar {
   root: THREE.Group; // whole imported scene
   turntablePivot: THREE.Group; // rotates with the turntable
   gauges: DashboardGauges | null;
+  mirrors: CarMirrors;
   nodes: {
     body: THREE.Object3D | null;
     wheels: Record<string, THREE.Object3D | null>;
@@ -188,17 +189,29 @@ export class Showroom {
       );
     }
 
-    // Keep GLB PBR/clearcoat materials as shipped; only toggle shadows.
+    // Keep GLB PBR/clearcoat materials as shipped; toggle shadows and replace costly
+    // transmission passes (which force a full second opaque scene render) with glossy transparent glass.
     root.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh) {
-        m.castShadow = true;
-        m.receiveShadow = true;
+      if (!m.isMesh) return;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      for (const mat of mats) {
+        const phys = mat as THREE.MeshPhysicalMaterial;
+        if (phys && typeof phys.transmission === "number" && phys.transmission > 0) {
+          phys.transmission = 0;
+          phys.transparent = true;
+          phys.opacity = Math.min(phys.opacity ?? 1, 0.3);
+          phys.roughness = Math.min(phys.roughness ?? 0.1, 0.08);
+          phys.depthWrite = false;
+          phys.needsUpdate = true;
+        }
       }
     });
 
     // Live rear-view mirrors (cars.json "mirrors"); added after the shadow pass above.
-    new CarMirrors(def, root);
+    const mirrors = new CarMirrors(def, root);
 
     // Soft non-shadow-casting cabin fill light so dashboard, steering wheel, shifter
     // and driver arms stay readable in showroom and cockpit view (single-shadow-light budget).
@@ -234,7 +247,7 @@ export class Showroom {
       fixFocusInteriorWindows(body);
     }
 
-    const loaded: LoadedCar = { def, root, turntablePivot, gauges, nodes: { body, wheels, steeringWheel } };
+    const loaded: LoadedCar = { def, root, turntablePivot, gauges, mirrors, nodes: { body, wheels, steeringWheel } };
     this.cars.set(def.id, loaded);
     return loaded;
   }

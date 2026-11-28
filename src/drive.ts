@@ -105,6 +105,7 @@ export class Drive {
     this.attachVisuals();
     this.driverRig = driverRig;
     this.driverRig?.setCockpitMode(this.cameraMode === "cockpit");
+    this.car.mirrors.setActive(this.cameraMode === "cockpit");
     this.gauges = car.gauges;
     this.syncVisuals(1);
 
@@ -160,6 +161,7 @@ export class Drive {
     const prev = this.cameraMode;
     this.cameraMode = mode;
     this.driverRig?.setCockpitMode(mode === "cockpit");
+    this.car.mirrors.setActive(mode === "cockpit");
     if ((mode === "chase-near" || mode === "chase-far") && prev !== "chase-near" && prev !== "chase-far") {
       this.snapChaseCamera();
     }
@@ -278,6 +280,7 @@ export class Drive {
       });
     }
     this.gauges?.reset();
+    this.car.mirrors.setActive(false);
 
     this.crash.dispose();
     this.bindMouse(false);
@@ -320,7 +323,7 @@ export class Drive {
       c.handbrake = true;
     }
     this.race?.controls(c);
-    this.accumulator += Math.min(dt, 1.0);
+    this.accumulator += Math.min(dt, 0.1);
     const stepCtrl: StepControls = {
       throttle: c.throttle,
       brake: c.brake,
@@ -341,10 +344,8 @@ export class Drive {
     };
     let steps = 0;
     const tPhys = performance.now();
-    // Cap 240 = a full second of catch-up per frame: the headless capture
-    // window throttles rAF to ~1 fps and physics must still track real time.
-    // In a normal 60 fps window this never binds (4 sub-steps/frame).
-    while (this.accumulator >= STEP && steps < 240) {
+    // Cap at 24 sub-steps (0.1 s) to prevent mobile physics spiral-of-death after a frame hitch.
+    while (this.accumulator >= STEP && steps < 24) {
       if (this.race) {
         this.vehicle.applyStep(STEP, stepCtrl);
         this.race.beforeWorldStep(STEP);
@@ -357,7 +358,7 @@ export class Drive {
       this.accumulator -= STEP;
       steps++;
     }
-    if (steps === 240) this.accumulator = 0;
+    if (steps === 24) this.accumulator = 0;
     this.perf.phys += (performance.now() - tPhys - this.perf.phys) * 0.1;
     this.perf.steps += (steps - this.perf.steps) * 0.1;
 

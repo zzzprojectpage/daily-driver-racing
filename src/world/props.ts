@@ -151,6 +151,8 @@ export class PropField {
           im.instanceMatrix.needsUpdate = true;
           if (im.instanceColor) im.instanceColor.needsUpdate = true;
           im.computeBoundingSphere();
+          im.updateMatrixWorld(true);
+          im.matrixAutoUpdate = false;
           im.castShadow = shadow;
           // impostor trees would shadow their own crossed planes (black crowns): no shadows on them
           im.receiveShadow = !/impostor/i.test((src.material as THREE.Material).name);

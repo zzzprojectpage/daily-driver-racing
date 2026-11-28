@@ -55,6 +55,7 @@ export class CityMap implements DriveWorld {
   radar: import("../hud/minimap").RadarData | null = null;
   private edgeCollider: RAPIER.Collider | null = null;
   private lastT = performance.now();
+  private readonly lastSunPos = new THREE.Vector3(1e9, 0, 1e9);
 
   private constructor(
     R: typeof RAPIER,
@@ -107,6 +108,10 @@ export class CityMap implements DriveWorld {
       m.receiveShadow = true;
       m.castShadow = !flat && !decal;
       if (decal) m.renderOrder = 1;
+    });
+    visual.updateMatrixWorld(true);
+    visual.traverse((o) => {
+      o.matrixAutoUpdate = false;
     });
     this.scene.add(visual);
 
@@ -162,6 +167,8 @@ export class CityMap implements DriveWorld {
       const barrier = new THREE.Mesh(bg, new THREE.MeshStandardMaterial({ color: 0x9a9a94, roughness: 0.9, side: THREE.DoubleSide }));
       barrier.castShadow = true;
       barrier.receiveShadow = true;
+      barrier.updateMatrixWorld(true);
+      barrier.matrixAutoUpdate = false;
       this.scene.add(barrier);
       this.edgeCollider = world.createCollider(
         R.ColliderDesc.trimesh(ev, ei).setFriction(0.3).setCollisionGroups((0x0004 << 16) | 0x0002),
@@ -236,8 +243,11 @@ export class CityMap implements DriveWorld {
 
   /** Keep the shadow volume centred on the car. */
   update(carPos: THREE.Vector3): void {
-    this.sun.position.set(carPos.x + 40, carPos.y + 90, carPos.z - 30);
-    this.sun.target.position.copy(carPos);
+    if (carPos.distanceToSquared(this.lastSunPos) > 0.04) {
+      this.lastSunPos.copy(carPos);
+      this.sun.position.set(carPos.x + 40, carPos.y + 90, carPos.z - 30);
+      this.sun.target.position.copy(carPos);
+    }
     this.props?.update(carPos, this.viewFar);
     const now = performance.now();
     this.props?.animate(Math.min(0.1, (now - this.lastT) / 1000));

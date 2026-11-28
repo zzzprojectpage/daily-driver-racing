@@ -170,6 +170,12 @@ export class Vehicle {
   private readonly sVelW = new THREE.Vector3();
   private readonly sForceW = new THREE.Vector3();
   private readonly sInv = new THREE.Quaternion();
+  private readonly sRay: RAPIER.Ray;
+  /** Cast ground raycasts every N substeps (1 = every 240 Hz step for player; >1 for AI). */
+  rayInterval = 1;
+  rayPhase = 0;
+  private rayStep = 0;
+  private readonly cachedGroundY: Record<WheelKey, number> = { FL: NaN, FR: NaN, RL: NaN, RR: NaN };
 
   constructor(
     private R: typeof RAPIER,
@@ -180,6 +186,7 @@ export class Vehicle {
     opts: { carCollisions?: boolean } = {},
   ) {
     this.groundCollider = ground;
+    this.sRay = new R.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
     this.spawnPos = { x: spawn.x, y: spawn.y + CG_HEIGHT, z: spawn.z };
     const half = THREE.MathUtils.degToRad(spawn.yawDeg) / 2;
     this.spawnRot = { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) };
@@ -321,6 +328,8 @@ export class Vehicle {
     this.gLat = 0;
     this.gLong = 0;
     this.steering.pos = 0;
+    this.rayStep = 0;
+    for (const k of WHEEL_KEYS) this.cachedGroundY[k] = NaN;
     for (const w of this.wheels.values()) {
       w.omega = 0;
       w.tyre.reset();
@@ -428,29 +437,46 @@ export class Vehicle {
     let floorY = Number.POSITIVE_INFINITY;
     // --- Pass 1: suspension raycasts & compression for all 4 corners ---
     // Doing all 4 raycasts before computing ARB guarantees left/right symmetry.
+    const doRay = this.rayInterval <= 1 || (this.rayStep + this.rayPhase) % this.rayInterval === 0;
+    this.rayStep++;
     for (const key of WHEEL_KEYS) {
       const w = this.wheels.get(key)!;
       w.steerAngle = w.front ? (w.rightSide ? this.steering.angleRight : this.steering.angleLeft) : 0;
 
       const mount = this.sMountW[key].copy(w.mount).applyQuaternion(rot).add(this.pos);
       const maxToi = w.restLen + DROOP + w.radius;
-      const ray = new R.Ray({ x: mount.x, y: mount.y, z: mount.z }, { x: 0, y: -1, z: 0 });
-      // Ground only, by collision group (ground membership 0x0001): filtering by group happens
-      // inside Rapier's tree walk; a JS predicate would be called for every candidate collider,
-      // which is very slow on maps with thousands of tree and lamp colliders.
-      const hit = this.world.castRay(
-        ray,
-        maxToi,
-        true,
-        R.QueryFilterFlags.EXCLUDE_DYNAMIC,
-        GROUND_RAY_GROUPS,
-      );
+      let groundY = this.cachedGroundY[key];
+      let hasGround = false;
+      if (doRay || Number.isNaN(groundY)) {
+        this.sRay.origin.x = mount.x;
+        this.sRay.origin.y = mount.y;
+        this.sRay.origin.z = mount.z;
+        // Ground only, by collision group (ground membership 0x0001): filtering by group happens
+        // inside Rapier's tree walk; a JS predicate would be called for every candidate collider,
+        // which is very slow on maps with thousands of tree and lamp colliders.
+        const hit = this.world.castRay(
+          this.sRay,
+          maxToi,
+          true,
+          R.QueryFilterFlags.EXCLUDE_DYNAMIC,
+          GROUND_RAY_GROUPS,
+        );
+        if (hit) {
+          groundY = mount.y - hit.timeOfImpact;
+          this.cachedGroundY[key] = groundY;
+          hasGround = true;
+        } else {
+          this.cachedGroundY[key] = NaN;
+        }
+      } else {
+        const toi = mount.y - groundY;
+        hasGround = toi >= 0 && toi <= maxToi;
+      }
 
       w.prevCompression = w.compression;
-      if (hit) {
-        const groundY = mount.y - hit.timeOfImpact;
+      if (hasGround) {
         floorY = Math.min(floorY, groundY);
-        const mountToHub = hit.timeOfImpact - w.radius;
+        const mountToHub = mount.y - groundY - w.radius;
         const Craw = w.restLen - mountToHub;
         this.sCraw[key] = Craw;
         w.compression = THREE.MathUtils.clamp(Craw, -DROOP, SUSP_MAX);
