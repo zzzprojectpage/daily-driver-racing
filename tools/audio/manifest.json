@@ -1,0 +1,654 @@
+{
+  "comment": "Freesound sources for Daily Driver Racing audio. All entries come from CC0-filtered searches; fetch.mjs verifies the licence from each page. Sources cache in assets/downloads/audio/ (gitignored). 'file' is filled by fetch.mjs.",
+  "synth": [],
+  "entries": [
+    {
+      "id": 522225,
+      "page": "https://freesound.org/people/Nox_Sound/sounds/522225/",
+      "title": "Vehicle_Car_Peugeot_308_Idle_Exterior_Loop_Mono_02.wav",
+      "author": "Nox_Sound",
+      "license": "CC0",
+      "file": "assets/downloads/audio/522225.mp3",
+      "purpose": [
+        "eng_cruise"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/522/522225_9250976-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 369054,
+      "page": "https://freesound.org/people/AndrewAlexander/sounds/369054/",
+      "title": "car_idle_ext_loop.wav",
+      "author": "AndrewAlexander",
+      "license": "CC0",
+      "file": "assets/downloads/audio/369054.mp3",
+      "purpose": [
+        "eng_cruise"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/369/369054_1535801-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 535041,
+      "page": "https://freesound.org/people/FreeCarSoundsGaming/sounds/535041/",
+      "title": "Revving.ogg",
+      "author": "FreeCarSoundsGaming",
+      "license": "CC0",
+      "file": "assets/downloads/audio/535041.mp3",
+      "purpose": [
+        "eng_wot"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/535/535041_11894201-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 641155,
+      "page": "https://freesound.org/people/mitchgardner1/sounds/641155/",
+      "title": "Racing Lap Sounds",
+      "author": "mitchgardner1",
+      "license": "CC0",
+      "file": "assets/downloads/audio/641155.mp3",
+      "purpose": [
+        "eng_race_wot"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/641/641155_5218540-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 840649,
+      "page": "https://freesound.org/people/Mihacappy/sounds/840649/",
+      "title": "djeep_idle.wav",
+      "author": "Mihacappy",
+      "license": "CC0",
+      "file": "assets/downloads/audio/840649.mp3",
+      "purpose": [
+        "eng_diesel_cruise"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/840/840649_10594370-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 325808,
+      "page": "https://freesound.org/people/soundjoao/sounds/325808/",
+      "title": "Motor Loop.wav (diesel van)",
+      "author": "soundjoao",
+      "license": "CC0",
+      "file": "assets/downloads/audio/325808.mp3",
+      "purpose": [
+        "eng_diesel_wot"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/325/325808_5606411-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 850041,
+      "page": "https://freesound.org/people/JeffPearson/sounds/850041/",
+      "title": "tire-squeal",
+      "author": "JeffPearson",
+      "license": "CC0",
+      "file": "assets/downloads/audio/850041.mp3",
+      "purpose": [
+        "tyre_squeal"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/850/850041_17113968-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 71736,
+      "page": "https://freesound.org/people/audible-edge/sounds/71736/",
+      "title": "Chrysler LHS tire squeal 01",
+      "author": "audible-edge",
+      "license": "CC0",
+      "file": "assets/downloads/audio/71736.mp3",
+      "purpose": [
+        "tyre_squeal"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/71/71736_995351-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 795866,
+      "page": "https://freesound.org/people/bmacphail/sounds/795866/",
+      "title": "Car Interior, Driving on Highway, Wet Pavement",
+      "author": "bmacphail",
+      "license": "CC0",
+      "file": "assets/downloads/audio/795866.mp3",
+      "purpose": [
+        "wind"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/795/795866_12816528-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 882915,
+      "page": "https://freesound.org/people/Qvantor/sounds/882915/",
+      "title": "Emergency Siren Wail",
+      "author": "Qvantor",
+      "license": "CC0",
+      "file": "assets/downloads/audio/882915.mp3",
+      "purpose": [
+        "siren_wail"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/882/882915_19512113-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 882916,
+      "page": "https://freesound.org/people/Qvantor/sounds/882916/",
+      "title": "Police Siren Yelp",
+      "author": "Qvantor",
+      "license": "CC0",
+      "file": "assets/downloads/audio/882916.mp3",
+      "purpose": [
+        "siren_yelp"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/882/882916_19512113-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 882917,
+      "page": "https://freesound.org/people/Qvantor/sounds/882917/",
+      "title": "Two-Tone Siren Hi-Lo",
+      "author": "Qvantor",
+      "license": "CC0",
+      "file": "assets/downloads/audio/882917.mp3",
+      "purpose": [
+        "siren_hi_lo"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/882/882917_19512113-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 332058,
+      "page": "https://freesound.org/people/qubodup/sounds/332058/",
+      "title": "Collision",
+      "author": "qubodup",
+      "license": "CC0",
+      "file": "assets/downloads/audio/332058.mp3",
+      "purpose": [
+        "crash_light"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/332/332058_71257-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 332056,
+      "page": "https://freesound.org/people/qubodup/sounds/332056/",
+      "title": "Fast Collision",
+      "author": "qubodup",
+      "license": "CC0",
+      "file": "assets/downloads/audio/332056.mp3",
+      "purpose": [
+        "crash_med"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/332/332056_71257-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 592388,
+      "page": "https://freesound.org/people/magnuswaker/sounds/592388/",
+      "title": "Car Crash (with Glass)",
+      "author": "magnuswaker",
+      "license": "CC0",
+      "file": "assets/downloads/audio/592388.mp3",
+      "purpose": [
+        "crash_heavy"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/592/592388_11537497-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 515313,
+      "page": "https://freesound.org/people/matt_beer/sounds/515313/",
+      "title": "timber tree falling 1",
+      "author": "matt_beer",
+      "license": "CC0",
+      "file": "assets/downloads/audio/515313.mp3",
+      "purpose": [
+        "prop_fall"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/515/515313_3205651-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 515312,
+      "page": "https://freesound.org/people/matt_beer/sounds/515312/",
+      "title": "timber tree falling 2",
+      "author": "matt_beer",
+      "license": "CC0",
+      "file": "assets/downloads/audio/515312.mp3",
+      "purpose": [
+        "prop_fall"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/515/515312_3205651-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 362943,
+      "page": "https://freesound.org/people/AlexanderChe/sounds/362943/",
+      "title": "car, engine, start, Chevrolet Lacetti 1.4",
+      "author": "AlexanderChe",
+      "license": "CC0",
+      "file": "assets/downloads/audio/362943.mp3",
+      "purpose": [
+        "engine_start"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/362/362943_6598647-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 487159,
+      "page": "https://freesound.org/people/craigsmith/sounds/487159/",
+      "title": "R16-56-Loud Sputtering Engine with Squeaks",
+      "author": "craigsmith",
+      "license": "CC0",
+      "file": "assets/downloads/audio/487159.mp3",
+      "purpose": [
+        "engine_stop"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/487/487159_2524442-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 388046,
+      "page": "https://freesound.org/people/paep3nguin/sounds/388046/",
+      "title": "beep_up.wav",
+      "author": "paep3nguin",
+      "license": "CC0",
+      "file": "assets/downloads/audio/388046.mp3",
+      "purpose": [
+        "beep"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/388/388046_7284354-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 553150,
+      "page": "https://freesound.org/people/Brett+Butter/sounds/553150/",
+      "title": "Car Horn Honk 01- Single, Distant - EXT",
+      "author": "Brett+Butter",
+      "license": "CC0",
+      "file": "assets/downloads/audio/553150.mp3",
+      "purpose": [
+        "horn"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/553/553150_6838039-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 438935,
+      "page": "https://freesound.org/people/iwanPlays/sounds/438935/",
+      "title": "Epic Sting",
+      "author": "iwanPlays",
+      "license": "CC0",
+      "file": "assets/downloads/audio/438935.mp3",
+      "purpose": [
+        "win"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/438/438935_7108319-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 751863,
+      "page": "https://freesound.org/people/_def/sounds/751863/",
+      "title": "failure notification sound",
+      "author": "_def",
+      "license": "CC0",
+      "file": "assets/downloads/audio/751863.mp3",
+      "purpose": [
+        "lose"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/751/751863_909262-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 200469,
+      "page": "https://freesound.org/people/CS279/sounds/200469/",
+      "title": "Menu Scroll/ Selection Sound",
+      "author": "CS279",
+      "license": "CC0",
+      "file": "assets/downloads/audio/200469.mp3",
+      "purpose": [
+        "ui_move"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/200/200469_3293865-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 736912,
+      "page": "https://freesound.org/people/jackosnb/sounds/736912/",
+      "title": "menu_click",
+      "author": "jackosnb",
+      "license": "CC0",
+      "file": "assets/downloads/audio/736912.mp3",
+      "purpose": [
+        "ui_select"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/736/736912_8594774-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 587834,
+      "page": "https://freesound.org/people/SamsterBirdies/sounds/587834/",
+      "title": "UI Close menu",
+      "author": "SamsterBirdies",
+      "license": "CC0",
+      "file": "assets/downloads/audio/587834.mp3",
+      "purpose": [
+        "ui_back"
+      ],
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/587/587834_5487341-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 141240,
+      "page": "https://freesound.org/s/141240/",
+      "title": "Renault 19 underhood acceleration",
+      "author": "lovretta",
+      "license": "CC0",
+      "file": "assets/downloads/audio/141240.mp3",
+      "purpose": [
+        "eng_logan"
+      ],
+      "note": "Renault 8V (C2J) underhood, revs to 6000-7000 rpm: closest to Logan K7M 1.6 8V",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/141/141240_581937-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 141245,
+      "page": "https://freesound.org/s/141245/",
+      "title": "Reault 19 driving 2",
+      "author": "lovretta",
+      "license": "CC0",
+      "file": "assets/downloads/audio/141245.mp3",
+      "purpose": [
+        "eng_logan"
+      ],
+      "note": "Renault 8V driving through gears + idle",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/141/141245_581937-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 425656,
+      "page": "https://freesound.org/s/425656/",
+      "title": "renault kangoo 1.6 16v onboard engine gas pressing on idle mono 4061.wav",
+      "author": "Soundholder",
+      "license": "CC-BY",
+      "file": "assets/downloads/audio/425656.mp3",
+      "purpose": [
+        "eng_megane"
+      ],
+      "note": "Renault K4M 1.6 16V onboard: same engine as Megane II 1.6 16V",
+      "license_verified": "CC-BY",
+      "preview": "https://cdn.freesound.org/previews/425/425656_4421503-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 380719,
+      "page": "https://freesound.org/s/380719/",
+      "title": "00_Renault_duster_Exaust_3times_outdoor.wav",
+      "author": "semenov_nick",
+      "license": "CC0",
+      "file": "assets/downloads/audio/380719.mp3",
+      "purpose": [
+        "eng_megane",
+        "eng_logan_race"
+      ],
+      "note": "Dacia/Renault Duster 1.6 16V (K4M) exhaust, 1000 rpm to max",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/380/380719_3596390-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 380717,
+      "page": "https://freesound.org/s/380717/",
+      "title": "02_Renault_duster_Exaust_engine_rising.wav",
+      "author": "semenov_nick",
+      "license": "CC0",
+      "file": "assets/downloads/audio/380717.mp3",
+      "purpose": [
+        "eng_megane",
+        "eng_logan_race"
+      ],
+      "note": "Duster K4M exhaust start + rise",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/380/380717_3596390-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 575266,
+      "page": "https://freesound.org/s/575266/",
+      "title": "car start idle front 09.flac",
+      "author": "TRP",
+      "license": "CC0",
+      "file": "assets/downloads/audio/575266.mp3",
+      "purpose": [
+        "eng_focus"
+      ],
+      "note": "Ford Focus 2009 (Sigma/Duratec family = Zetec-SE lineage) start + idle, front",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/575/575266_97550-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 732546,
+      "page": "https://freesound.org/s/732546/",
+      "title": "Engine on : off (Ford Fiesta)",
+      "author": "Jokerman83",
+      "license": "CC0",
+      "file": "assets/downloads/audio/732546.mp3",
+      "purpose": [
+        "eng_focus"
+      ],
+      "note": "2004 Ford Fiesta (Zetec-SE/Duratec Sigma) start/idle/off",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/732/732546_9898393-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 818291,
+      "page": "https://freesound.org/s/818291/",
+      "title": "Engine Idle",
+      "author": "microman502",
+      "license": "CC0",
+      "file": "assets/downloads/audio/818291.mp3",
+      "purpose": [
+        "eng_mazda3"
+      ],
+      "note": "2006 Mazda 6 (MZR L-family) interior idle",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/818/818291_13610145-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 818293,
+      "page": "https://freesound.org/s/818293/",
+      "title": "Engine Rev",
+      "author": "microman502",
+      "license": "CC0",
+      "file": "assets/downloads/audio/818293.mp3",
+      "purpose": [
+        "eng_mazda3"
+      ],
+      "note": "2006 Mazda 6 (MZR L-family) interior revs",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/818/818293_13610145-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 848361,
+      "page": "https://freesound.org/s/848361/",
+      "title": "Car Internal - Idle to Fast",
+      "author": "andrewfordham",
+      "license": "CC0",
+      "file": "assets/downloads/audio/848361.mp3",
+      "purpose": [
+        "eng_logan_police"
+      ],
+      "note": "Nissan Qashqai interior idle -> 50 mph (K9K 1.5 dCi candidate)",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/848/848361_10041677-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 628539,
+      "page": "https://freesound.org/s/628539/",
+      "title": "car engine under bonnet.wav",
+      "author": "greatsoundstube",
+      "license": "CC0",
+      "file": "assets/downloads/audio/628539.mp3",
+      "purpose": [
+        "eng_logan_police"
+      ],
+      "note": "diesel car idle under bonnet",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/628/628539_13885154-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 521768,
+      "page": "https://freesound.org/s/521768/",
+      "title": "Diesel drive in Belgium",
+      "author": "gecop",
+      "license": "CC0",
+      "file": "assets/downloads/audio/521768.mp3",
+      "purpose": [
+        "eng_logan_police"
+      ],
+      "note": "1.9 turbo-diesel interior, on-load accelerations: dCi on-load bank",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/521/521768_3562198-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 380716,
+      "page": "https://freesound.org/s/380716/",
+      "title": "03_Renault_duster_Engine_strarts_inside_keys.wav",
+      "author": "semenov_nick",
+      "license": "CC0",
+      "file": "assets/downloads/audio/380716.mp3",
+      "purpose": [
+        "engine_start_renault"
+      ],
+      "note": "Duster K4M start, inside",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/380/380716_3596390-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 380723,
+      "page": "https://freesound.org/s/380723/",
+      "title": "04_Renault_duster_Gearbox.wav",
+      "author": "semenov_nick",
+      "license": "CC0",
+      "file": "assets/downloads/audio/380723.mp3",
+      "purpose": [
+        "shift"
+      ],
+      "note": "Duster gearbox, inside: real shift clunks",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/380/380723_3596390-hq.mp3",
+      "duration": "?",
+      "sample": "48000"
+    },
+    {
+      "id": 28641,
+      "page": "https://freesound.org/s/28641/",
+      "title": "Opel Astra Diesel 19CDTi Start Idle Rev Off.wav",
+      "author": "digifishmusic",
+      "license": "CC-BY",
+      "file": "assets/downloads/audio/28641.mp3",
+      "purpose": [
+        "eng_logan_police"
+      ],
+      "note": "1.9 CDTi common-rail turbo-diesel I4 revs, turbo whistle",
+      "license_verified": "CC-BY",
+      "preview": "https://cdn.freesound.org/previews/28/28641_29541-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    },
+    {
+      "id": 500193,
+      "page": "https://freesound.org/s/500193/",
+      "title": "Diesel engine starting revving and stopping",
+      "author": "chlund",
+      "license": "CC0",
+      "file": "assets/downloads/audio/500193.mp3",
+      "purpose": [
+        "eng_logan_police"
+      ],
+      "note": "Citroen Jumpy 2.0 HDi common-rail turbo-diesel revs",
+      "license_verified": "CC0",
+      "preview": "https://cdn.freesound.org/previews/500/500193_10730768-hq.mp3",
+      "duration": "?",
+      "sample": "44100"
+    }
+  ]
+}

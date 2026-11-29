@@ -151,3 +151,14 @@ Exact source selections (shortlist scored by duration/quality/licence at fetch t
 numbers, siren variant choice among found CC0 loops, the exact fade/voice-cap constants (given
 above as starting points), beep synthesis fallback for the countdown if no good CC0 beeps
 (a 20 ms WebAudio sine beep is in-spec clean and tiny).
+
+## Change, 2026-11-29 (user: "realistic engine sound for each car based on their engine, as accurate as possible")
+
+The "two shared loops edited into six characters" call is replaced. Each car now has its own rpm bank cut from
+recordings of its own engine or the closest engine family (see `tools/audio/engines.json` and PROGRESS.md
+"Audio"): a YIN + Viterbi firing-frequency tracker finds where a recording passes each rpm, the stretch is
+resampled to a constant firing frequency at exactly that rpm and cut on whole firing cycles (seamless by
+construction), and every grain is verified by measuring its pitch. In game the two nearest grains cross-fade
+by log-rpm at playbackRate = rpm / grainRpm, on-throttle and overrun layers mixed by load. Engine traits a
+recording cannot follow are modelled per engine: K9K dCi combustion knock gated at the firing rate and a
+lagging VGT turbo (whistle + intake rush), Logan Cup overrun crackle, rev-limiter fuel cut on every car.

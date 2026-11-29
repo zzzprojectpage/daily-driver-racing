@@ -16,8 +16,10 @@ import type { Controls, Input } from "./inputs";
 import type { DriverRig } from "./drivers/driver";
 import type { DashboardGauges } from "./gauges";
 import { tuning } from "./tuning";
+import { audio, type AiFrame } from "./audio/audio";
 
 const STEP = 1 / 240;
+const NO_CARS: readonly AiFrame[] = [];
 const DEG = Math.PI / 180;
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -37,6 +39,8 @@ export interface RaceHooks {
   frame(dt: number, alpha: number): void;
   /** Enter pressed: return true when the race used it. */
   enter(): boolean;
+  /** AI cars for engine/siren sound (positions, rpm, siren). */
+  audioCars?(): readonly AiFrame[];
 }
 
 export type CameraMode = "cockpit" | "chase-near" | "chase-far" | "bumper";
@@ -380,6 +384,22 @@ export class Drive {
     this.updateCamera(dt, st, c);
     const sh = this.crash.shakeAmount;
     if (sh > 0) this.camera.position.add(this.crashVel.set((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh));
+    // sound: never affects the drive (no-op while audio is locked, loading or missing)
+    audio.driveFrame(
+      dt,
+      {
+        rpm: st.rpm,
+        throttle: this.crash.gameOver ? 0 : c.throttle,
+        speedKmh: st.speedKmh,
+        revCut: this.vehicle.limiter,
+        shifting: st.shifting,
+        squeal: this.vehicle.tyreSlip(),
+        interior: this.cameraMode === "cockpit",
+        camera: this.camera,
+        crash: this.crash.last,
+      },
+      this.race?.audioCars?.() ?? NO_CARS,
+    );
   }
 
   private readonly crashVel = new THREE.Vector3();

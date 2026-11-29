@@ -10,7 +10,7 @@ The agent updates this file after each milestone. Status: todo / in progress / d
 | 3b Drivers | done | Rig IK (two-bone, rest-pose agnostic): hands on wheel, head brace, pedals; seat + grip-angle tuning; cockpit close-ups; driver select in menu (↑ ↓ / buttons, saved); AI cars get random driver figures, updated when near | Driver models are the prepared GLB rigs only (no human customization) | bridge `snapshot().driverJoints`; seen in chase screenshots with AI drivers |
 | 4 Laps / race | partial | Chase race = 3 laps of a fixed road loop on **both** city maps: route progress, lap + position HUD, finish times, standings (see chase notes below); open world free-roam on all maps; T jumps between map start points | Standalone time trial with per-lap splits and a ghost: not implemented | loops: Bucharest 7.2 km, NYC I-95 1.84 km; full 3-lap race never driven end-to-end by a human |
 | 5 Graphics polish + performance | done | ACES + sRGB; shadow volume follows the car; cutout/decal/flat material rules per map; props (trees, lamps, signals, tram lines) that fall when hit; AI LOD models + merged plain materials; mobile/WebGL optimization pass (see notes) without lowering visual quality | "High" preset not measured at 1080p cockpit on the 750 Ti; NYC I-95 chase perf not measured (numbers below are the Bucharest chase) | Headless Chromium 1600x900 chase-far, 2026-11-28: open world 27-34 ms no traffic, 18-30 ms with traffic, chase 20-27 ms (all six modes) |
-| 6 Sound and menus | partial | Menus complete: car, driver, map, mode (open world / chase easy-medium-hard), PC-mobile switch, all persisted to localStorage; HUD, chase HUD + countdown + results, crash screen, loading %, context hints | **No sound at all** (engine, tyres, siren, UI, collision — milestone 6 is the remaining half) | `npm run build` clean 2026-11-29 (no TS errors) |
+| 6 Sound and menus | done | Menus complete (car, driver, map, mode, PC/mobile, **Sound** volume row, all persisted). **Sound**: each car has its own engine sound cut from real recordings of that engine or its closest family (rpm-banked, pitch-flattened, seamless loops; on-throttle + overrun layers); dCi diesel knock + VGT turbo spool, Logan Cup overrun crackle, rev-limiter cut, cockpit muffle; tyre squeal, road/wind, real gearbox clunks, crashes + falling props, per-make starters; AI engines (nearest 4, positional), police sirens (nearest 2 chasing cops; V = own siren in the police Logan), countdown beeps + GO horn, win/lose, UI clicks; B mute everywhere, ♪ button on mobile | **Listening is by a human: the agent cannot hear.** Not checked by ear: each engine's character, cockpit balance, mix levels. Above each bank's top grain the sound is a pitched-up grain (diesel top 4200, Focus/Mazda/Mégane borrow K4M grains above their own recordings). Handbrake squeal not heard in a fast-running game (pane ran at <1 fps) | 2026-11-29: `node tools/audio/selftest.mjs` passes (every grain measured at its rpm, loop seams, licences, credits, 1.29 MB); in-browser bridge checks: sound rpm = physics rpm, on/off layers swap on lift-off, turbo spools 0→1 in ~1.5 s, countdown/GO/siren/mute events, 4 AI engines + 2 sirens in a Hard chase, tab hide suspends/resumes; audio CPU worst case 3.5 % of one core (offline render) |
 
 ## Notes
 
@@ -73,9 +73,16 @@ The agent updates this file after each milestone. Status: todo / in progress / d
   are the 2026-11-28 headless runs (Bucharest chase). Next real playtest should cover: an I-95 chase
   (`start("logan", "nyc_i95", "hard")`) and I-95 open-world traffic.
 
+## Audio (2026-11-29)
+
+- Sources: 30 Freesound recordings (27 CC0, 3 CC BY), all in `CREDITS.md` (generated) and `public/assets/audio/manifest.json` (file-by-file map).
+- Pipeline: `node tools/audio/fetch.mjs` (download + licence check into `assets/downloads/audio/`, gitignored), `node tools/audio/build.mjs` (engines + effects, ~1 min), `node tools/audio/selftest.mjs`.
+- Engines (`tools/audio/engines.json`): Logan K7M 8V ← Renault 19 8V recordings (idle–5400 rpm, all own family); Mégane K4M ← Kangoo 1.6 16V + Duster 1.6 16V; Logan Cup ← Duster K4M exhaust + Renault 8V above 4200; Focus Zetec-SE ← Fiesta/Focus Sigma for idle–1700, K4M above; Mazda 3 MZR ← Mazda 6 MZR idle–4300 with K4M fill-ins; police Logan K9K dCi ← Qashqai + common-rail turbo-diesels (1.9 TDI/CDTi, 2.0 HDi) up to 4200.
+- Runtime: `src/audio/` (audio.ts = buses, unlock, events, AI voices; engineVoice.ts = rpm-bank playback + modelled diesel/race/limiter layers). Keys: B mute, V siren (police Logan). Voice caps: 4 AI engines × 4 grains, 2 AI sirens.
+
 ## Still to do
 
-1. **Sound** (milestone 6): engine sample pitch, tyres, collision, siren for the police car, UI clicks.
+1. Listen to every car and tune the mix by ear (Tune panel: `audio.engine.pitch`, `audio.cockpit.muffle`, `audio.siren.gain`); find higher-rpm recordings for the Focus Zetec-SE and Mazda MZR to replace the borrowed K4M grains.
 2. Optional time-trial mode with per-lap splits on the loops (M4 leftover).
 3. Playtest the I-95 chase end-to-end (perf + AI on a 1.84 km loop with elevation and tight ramps).
 4. Quality setting Low/Medium/High is only implicit today (pixel ratio + culling); expose it per AGENTS.md.

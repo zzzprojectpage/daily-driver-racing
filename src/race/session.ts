@@ -16,6 +16,7 @@ import type { Minimap, MapMarker } from "../hud/minimap";
 import type { DriverManager } from "../drivers/driver";
 import { VEHICLE_GROUP } from "../vehicle/vehicle";
 import { Route } from "./route";
+import { audio, type AiFrame } from "../audio/audio";
 import { AiCar, LightBar, loadLodTemplate, newParticipant, roofTop, type DriveContext, type Participant } from "./aicar";
 
 export type Difficulty = "easy" | "medium" | "hard";
@@ -257,6 +258,23 @@ export class RaceSession implements RaceHooks {
   }
 
   private readonly perfOut = { aiMs: 0, worldMs: 0, frameMs: 0 };
+  private lastCount = 0;
+  private readonly audioOut: AiFrame[] = [];
+
+  /** AI cars for engine and siren sound: police run the siren while they chase someone. */
+  audioCars(): readonly AiFrame[] {
+    const out = this.audioOut;
+    out.length = 0;
+    const live = this.t >= 0 && !this.ended;
+    for (const a of this.ai) {
+      if (a.p.out) continue;
+      const v = a.p.vehicle;
+      const tg = this.targets.get(a);
+      const chasing = a.p.role === "cop" && live && !!tg && !tg.out && !tg.caught && tg.vehicle.pos.distanceTo(v.pos) < 220;
+      out.push({ key: a, carId: a.def.id, pos: v.pos, rpm: v.rpm, throttle: a.ctrl.throttle, siren: chasing });
+    }
+    return out;
+  }
 
   frame(dt: number, alpha: number): void {
     const tf = performance.now();
@@ -322,6 +340,7 @@ export class RaceSession implements RaceHooks {
         });
         this.retarget(true);
         this.say(`${n} more police car${n > 1 ? "s" : ""} joined the chase!`);
+        audio.race("reinforce");
       }
     }
 
@@ -427,6 +446,7 @@ export class RaceSession implements RaceHooks {
     if (this.ended) return;
     this.ended = true;
     this.result = { win, title, why };
+    audio.race(win ? "win" : "lose");
     const racers = this.standings();
     const rows = racers
       .map((p, i) => {
@@ -496,7 +516,10 @@ export class RaceSession implements RaceHooks {
       const n = Math.ceil(-this.t);
       this.countEl.textContent = n > 3 ? "" : String(n);
       this.countEl.className = "on";
+      if (n <= 3 && n !== this.lastCount) audio.race("count");
+      this.lastCount = n;
     } else if (wasCounting) {
+      audio.race("go");
       this.countEl.textContent = "GO!";
       this.countEl.className = "on go";
     } else if (this.t > 1) {

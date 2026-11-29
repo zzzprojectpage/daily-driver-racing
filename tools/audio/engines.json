@@ -1,0 +1,251 @@
+{
+  "comment": "Per-car engine sound spec. Each car's rpm bank is cut from the recordings of its own engine (or the closest engine family) in order of preference; 'borrow' sources are used only for rpm points the car's own engine recordings do not reach. eq is an ffmpeg filter chain that shapes the engine's character (intake/exhaust/body). Facts: idle/redline from the manufacturer data and cars.json.",
+  "cars": {
+    "logan": {
+      "engine": "Renault K7M 1.6 8V SOHC, 64 kW @ 5500, 128 Nm @ 3000",
+      "idle": 780,
+      "redline": 6000,
+      "sources": [
+        {
+          "id": 141240,
+          "hint": 780,
+          "why": "Renault 8V (C2J) underhood, revs to 6000+"
+        },
+        {
+          "id": 141245,
+          "hint": 780,
+          "why": "same car, driving through gears"
+        }
+      ],
+      "borrow": [
+        {
+          "id": 425656,
+          "hint": 750
+        },
+        {
+          "id": 380719,
+          "hint": 850
+        }
+      ],
+      "rpms": [
+        780,
+        1100,
+        1500,
+        2000,
+        2700,
+        3500,
+        4400,
+        5400
+      ],
+      "eq": "highpass=f=30,equalizer=f=110:t=q:w=1.2:g=3,equalizer=f=2600:t=q:w=1.5:g=-3,lowpass=f=7000"
+    },
+    "megane": {
+      "engine": "Renault K4M 1.6 16V DOHC, 82 kW @ 6000, 151 Nm @ 4200",
+      "idle": 750,
+      "redline": 6500,
+      "sources": [
+        {
+          "id": 425656,
+          "hint": 750,
+          "why": "Renault Kangoo 1.6 16V (K4M) onboard"
+        },
+        {
+          "id": 380719,
+          "hint": 850,
+          "why": "Duster 1.6 16V (K4M) exhaust sweeps"
+        },
+        {
+          "id": 380717,
+          "hint": 2700,
+          "why": "Duster K4M exhaust rise"
+        }
+      ],
+      "borrow": [
+        {
+          "id": 141240,
+          "hint": 780
+        }
+      ],
+      "rpms": [
+        750,
+        1000,
+        1400,
+        1900,
+        2600,
+        3400,
+        4200,
+        5200
+      ],
+      "eq": "highpass=f=35,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=1800:t=q:w=1.2:g=1.5,lowpass=f=9000"
+    },
+    "focus": {
+      "engine": "Ford Zetec-SE 1.6 16V (Sigma, Yamaha-designed), 74 kW @ 6000, 145 Nm @ 4000",
+      "idle": 750,
+      "redline": 6500,
+      "sources": [
+        {
+          "id": 575266,
+          "hint": 1600,
+          "why": "Ford Focus 2009 1.6 Duratec (Sigma family) start + idle"
+        },
+        {
+          "id": 732546,
+          "hint": 650,
+          "why": "Ford Fiesta 2004 Zetec-SE (Sigma) idle"
+        }
+      ],
+      "borrow": [
+        {
+          "id": 380719,
+          "hint": 850
+        },
+        {
+          "id": 425656,
+          "hint": 750
+        }
+      ],
+      "rpms": [
+        650,
+        1000,
+        1400,
+        1700,
+        2600,
+        3400,
+        4200,
+        5200
+      ],
+      "eq": "highpass=f=40,equalizer=f=140:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.5:g=2,lowpass=f=10000"
+    },
+    "mazda3": {
+      "engine": "Mazda MZR 2.0 (LF-DE, aluminium DOHC 16V), 110 kW @ 6500, 187 Nm @ 4500",
+      "idle": 750,
+      "redline": 6750,
+      "sources": [
+        {
+          "id": 818291,
+          "hint": 840,
+          "why": "2006 Mazda 6 MZR interior idle"
+        },
+        {
+          "id": 818293,
+          "hint": 840,
+          "why": "2006 Mazda 6 MZR interior revs"
+        }
+      ],
+      "borrow": [
+        {
+          "id": 425656,
+          "hint": 750
+        },
+        {
+          "id": 380719,
+          "hint": 850
+        }
+      ],
+      "rpms": [
+        840,
+        1100,
+        1500,
+        1900,
+        2600,
+        3400,
+        4300,
+        5300
+      ],
+      "eq": "highpass=f=30,equalizer=f=90:t=q:w=1:g=2,equalizer=f=900:t=q:w=1:g=1.5,equalizer=f=4000:t=q:w=1.5:g=1.5,lowpass=f=10000"
+    },
+    "logan_police": {
+      "engine": "Renault K9K 1.5 dCi 8V common-rail turbo-diesel, 66 kW @ 4000, 220 Nm @ 1750",
+      "idle": 820,
+      "redline": 4800,
+      "diesel": true,
+      "sources": [
+        {
+          "id": 848361,
+          "hint": 850,
+          "why": "Nissan Qashqai interior idle to 50 mph (K9K candidate)"
+        },
+        {
+          "id": 840649,
+          "hint": 940,
+          "why": "diesel idle with strong clatter"
+        },
+        {
+          "id": 628539,
+          "hint": 800,
+          "why": "diesel under bonnet"
+        },
+        {
+          "id": 325808,
+          "hint": 770,
+          "why": "diesel van motor loop"
+        },
+        {
+          "id": 521768,
+          "hint": 900,
+          "why": "1.9 turbo-diesel interior accelerations"
+        },
+        {
+          "id": 28641,
+          "hint": 850,
+          "why": "Opel Astra 1.9 CDTi (I4 common-rail turbo-diesel) revs, turbo whistle"
+        },
+        {
+          "id": 500193,
+          "hint": 850,
+          "why": "Citroen Jumpy 2.0 HDi (I4 common-rail turbo-diesel) revs"
+        }
+      ],
+      "borrow": [],
+      "rpms": [
+        820,
+        1100,
+        1500,
+        1900,
+        2600,
+        3400,
+        4200
+      ],
+      "eq": "highpass=f=30,equalizer=f=75:t=q:w=1:g=3,equalizer=f=2200:t=q:w=1.2:g=2.5,lowpass=f=8000"
+    },
+    "logan_race": {
+      "engine": "Dacia Logan Cup: K4M 1.6 16V race tune, free-flow exhaust, 88 kW, rev limit 7200",
+      "idle": 950,
+      "redline": 7200,
+      "sources": [
+        {
+          "id": 380719,
+          "hint": 850,
+          "why": "Duster K4M exhaust (outside, exhaust side)"
+        },
+        {
+          "id": 380717,
+          "hint": 2700,
+          "why": "Duster K4M exhaust rise"
+        },
+        {
+          "id": 425656,
+          "hint": 750,
+          "why": "Kangoo K4M onboard"
+        }
+      ],
+      "borrow": [
+        {
+          "id": 141240,
+          "hint": 780
+        }
+      ],
+      "rpms": [
+        850,
+        1400,
+        1900,
+        2600,
+        3400,
+        4200,
+        5200,
+        6000
+      ],
+      "eq": "highpass=f=45,equalizer=f=140:t=q:w=1:g=3,equalizer=f=2400:t=q:w=1:g=4,acompressor=threshold=0.2:ratio=3:attack=5:release=60,lowpass=f=11000"
+    }
+  }
+}

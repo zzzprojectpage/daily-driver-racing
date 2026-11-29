@@ -22,6 +22,7 @@
           <button type="button" data-dev="pc">PC</button>
           <button type="button" data-dev="mobile">Mobile</button>
         </div>
+        <button id="sound-toggle" class="sound-toggle" type="button" title="Sound on/off (B)">♪ 80%</button>
 
         <section id="specs" class="panel">
           <h2 id="car-name">—</h2>
@@ -58,6 +59,14 @@
             </div>
           </div>
           <div id="chase-mode" class="chase-mode"></div>
+          <div id="sound-select" class="driver-row">
+            <span class="driver-label">Sound</span>
+            <div class="driver-controls">
+              <button id="sound-prev" class="driver-btn" type="button" aria-label="Quieter">◀</button>
+              <span id="sound-name" class="sound-name" role="button" tabindex="0" title="Click or B: sound on/off">80%</span>
+              <button id="sound-next" class="driver-btn" type="button" aria-label="Louder">▶</button>
+            </div>
+          </div>
         </section>
 
         <nav id="car-nav">
@@ -68,7 +77,7 @@
         </nav>
 
         <footer id="help">
-          <span>← → / A D — car · ↑ ↓ — driver · M — map · G — mode · Enter — drive · drag — orbit · scroll — zoom</span>
+          <span>← → / A D — car · ↑ ↓ — driver · M — map · G — mode · B — sound · Enter — drive · drag — orbit · scroll — zoom</span>
         </footer>
       </div>
 

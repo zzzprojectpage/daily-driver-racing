@@ -19,6 +19,7 @@ import { RaceSession, DIFFICULTIES, POLICE_CAR, RACERS, type Difficulty } from "
 import { TrafficSession } from "./race/traffic";
 import { TouchControls } from "./touch";
 import { beginMirrorFrame } from "./vehicle/mirrors";
+import { audio } from "./audio/audio";
 
 // ---- renderer ----
 const canvas = document.getElementById("game-canvas") as HTMLCanvasElement;
@@ -74,6 +75,7 @@ const el = {
   mapName: $("map-name"),
   chaseName: $("chase-name"),
   chaseMode: $("chase-mode"),
+  soundName: $("sound-name"),
   loading: $("loading"),
 };
 
@@ -125,9 +127,32 @@ function updateChaseLabel(): void {
     : `Street race · ${RACERS} racers · ${{ easy: 2, medium: 4, hard: 8 }[d]} police`;
 }
 
+function updateSoundLabel(): void {
+  const label = audio.muted ? "Off" : `${Math.round(audio.volume * 100)}%`;
+  el.soundName.textContent = label;
+  const t = document.getElementById("sound-toggle");
+  if (t) {
+    t.textContent = `♪ ${label}`;
+    t.classList.toggle("off", audio.muted);
+  }
+}
+
+function changeVolume(d: number): void {
+  audio.setVolume(audio.volume + d);
+  updateSoundLabel();
+  audio.ui("move");
+}
+
+function toggleMute(): void {
+  audio.toggleMute();
+  updateSoundLabel();
+  if (!audio.muted) audio.ui("select");
+}
+
 function selectChase(level: number): void {
   if (drive || startingDrive) return;
   chaseLevel = ((level % 4) + 4) % 4;
+  audio.ui("move");
   try {
     localStorage.setItem(CHASE_STORAGE_KEY, String(chaseLevel));
   } catch {
@@ -242,6 +267,7 @@ function updateMapLabel(): void {
 function selectMap(i: number): void {
   if (drive || startingDrive || maps.length === 0) return;
   mapIndex = ((i % maps.length) + maps.length) % maps.length;
+  audio.ui("move");
   // another map: no race loop there, chase off
   if (chaseLevel > 0 && !CHASE_MAPS.has(currentMap().id)) {
     chaseLevel = 0;
@@ -280,6 +306,7 @@ async function worldFor(def: MapDef): Promise<DriveWorld> {
 async function selectDriver(i: number): Promise<void> {
   if (driverChoices.length === 0) return;
   driverIndex = ((i % driverChoices.length) + driverChoices.length) % driverChoices.length;
+  audio.ui("move");
   try {
     localStorage.setItem(DRIVER_STORAGE_KEY, currentDriverId());
   } catch {
@@ -291,6 +318,7 @@ async function selectDriver(i: number): Promise<void> {
 async function select(i: number): Promise<void> {
   if (!cars) return;
   const seq = ++selectSeq;
+  if (i !== index) audio.ui("move");
   index = ((i % cars.cars.length) + cars.cars.length) % cars.cars.length;
   const def = cars.cars[index];
   let car = showroom.getCached(def.id);
@@ -314,6 +342,7 @@ async function startDrive(): Promise<void> {
   const car = showroom.getCached(def.id);
   if (!car) return;
   startingDrive = true;
+  audio.ui("select");
   try {
     el.loading.textContent = "Starting engine…";
     el.loading.classList.remove("done");
@@ -351,7 +380,7 @@ async function startDrive(): Promise<void> {
         appEl,
       );
       hud.showHint(
-        "W/↑ gas · S/↓ brake, hold to reverse · A D steer · Space handbrake · N map · C camera · mouse / Q E X look · Esc car select",
+        `W/↑ gas · S/↓ brake, hold to reverse · A D steer · Space handbrake · N map · C camera · mouse / Q E X look · ${def.id === POLICE_CAR ? "V siren · " : ""}B sound · Esc car select`,
       );
     } else {
       if (pad.radar) {
@@ -359,12 +388,13 @@ async function startDrive(): Promise<void> {
         traffic = await TrafficSession.create(RAPIER, pad, cars.cars, minimap, aiDrivers);
       }
       hud.showHint(
-        "W/↑ gas · S/↓ brake, hold to reverse · A D steer · Space handbrake · T next start · N map · C camera · mouse / Q E X look (stopped: drag to look around) · Esc car select",
+        `W/↑ gas · S/↓ brake, hold to reverse · A D steer · Space handbrake · T next start · N map · C camera · mouse / Q E X look (stopped: drag to look around) · ${def.id === POLICE_CAR ? "V siren · " : ""}B sound · Esc car select`,
       );
     }
     drive = new Drive(RAPIER, pad, def, car, input, hud, exitDrive, activeDriverRig, race ?? traffic);
     race?.attach(drive);
     traffic?.attach(drive);
+    audio.startDrive(def.id);
     resize();
     appEl.classList.add("drive");
     controls.enabled = false;
@@ -382,6 +412,8 @@ function exitDrive(): void {
   if (!drive) return;
   const def = drive.def;
   touch.releaseAll();
+  audio.stopDrive();
+  audio.ui("back");
   race?.dispose();
   race = null;
   traffic?.dispose();
@@ -399,6 +431,8 @@ function exitDrive(): void {
 // ---- input: keyboard + touch buttons ----
 function onKey(ev: KeyboardEvent): void {
   if (ev.repeat) return;
+  if (ev.code === "KeyB") toggleMute();
+  if (drive && ev.code === "KeyV" && drive.def.id === POLICE_CAR) audio.toggleSiren();
   if (drive && ev.code === "KeyN") minimap?.toggle();
   if (drive) return; // driving keys are read from Input each frame
   switch (ev.code) {
@@ -439,6 +473,11 @@ $("map-prev").addEventListener("click", () => selectMap(mapIndex - 1));
 $("map-next").addEventListener("click", () => selectMap(mapIndex + 1));
 $("chase-prev").addEventListener("click", () => selectChase(chaseLevel - 1));
 $("chase-next").addEventListener("click", () => selectChase(chaseLevel + 1));
+$("sound-prev").addEventListener("click", () => changeVolume(-0.1));
+$("sound-next").addEventListener("click", () => changeVolume(0.1));
+$("sound-name").addEventListener("click", () => toggleMute());
+$("sound-toggle").addEventListener("click", () => toggleMute());
+updateSoundLabel();
 
 // ---- resize ----
 function resize(): void {
@@ -493,6 +532,7 @@ window.__OHMYGAME_PLAYTEST__ = {
       s.map = currentMap().id;
       if (race) s.race = race.snapshot();
       if (traffic) s.traffic = traffic.snapshot();
+      s.audio = audio.snapshot();
       if (loopError) s.loopError = loopError;
       return s;
     }
@@ -510,6 +550,7 @@ window.__OHMYGAME_PLAYTEST__ = {
       lap: 0,
       lapTimeMs: 0,
       carPosition: [+pos.x.toFixed(2), +pos.y.toFixed(2), +pos.z.toFixed(2)],
+      audio: audio.snapshot(),
     };
   },
   /** Test-only: jump straight into drive mode with a given car (AGENTS.md rule 4). */

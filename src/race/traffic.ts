@@ -12,6 +12,7 @@ import type { DriverManager } from "../drivers/driver";
 import { AiCar, loadLodTemplate, newParticipant, type DriveContext, type Participant } from "./aicar";
 import { RoadNet } from "./roadnet";
 import type { Route } from "./route";
+import type { AiFrame } from "../audio/audio";
 
 const COUNT = 14;
 const FAR = 420; // m: further than this from you -> moved
@@ -233,6 +234,18 @@ export class TrafficSession implements RaceHooks {
       for (const c of this.cars) this.markers.push({ x: c.p.vehicle.pos.x, z: c.p.vehicle.pos.z, kind: "traffic" });
       this.minimap.setMarkers(this.markers);
     }
+  }
+
+  private readonly audioOut: AiFrame[] = [];
+  /** AI traffic for engine sound. */
+  audioCars(): readonly AiFrame[] {
+    const out = this.audioOut;
+    out.length = 0;
+    for (const c of this.cars) {
+      if (c.p.out) continue;
+      out.push({ key: c, carId: c.def.id, pos: c.p.vehicle.pos, rpm: c.p.vehicle.rpm, throttle: c.ctrl.throttle, siren: false });
+    }
+    return out;
   }
 
   snapshot(): Record<string, unknown> {

@@ -1,0 +1,1544 @@
+{
+  "generated": "2026-11-29T19:57:59.653Z",
+  "engines": {
+    "logan": {
+      "engine": "Renault K7M 1.6 8V SOHC, 64 kW @ 5500, 128 Nm @ 3000",
+      "idle": 780,
+      "redline": 6000,
+      "diesel": false,
+      "grains": [
+        {
+          "file": "engines/logan/idle_780.ogg",
+          "rpm": 780,
+          "load": "idle",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.881,
+          "cycles": 23,
+          "measuredRpm": 781,
+          "seam": 0,
+          "at": 0.32
+        },
+        {
+          "file": "engines/logan/on_1100.ogg",
+          "rpm": 1100,
+          "load": "on",
+          "src": 141245,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 33,
+          "measuredRpm": 1053,
+          "seam": 0.3,
+          "at": 9.68
+        },
+        {
+          "file": "engines/logan/off_1100.ogg",
+          "rpm": 1100,
+          "load": "off",
+          "src": 141245,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 33,
+          "measuredRpm": 1078,
+          "seam": 0.55,
+          "at": 7.14
+        },
+        {
+          "file": "engines/logan/on_1500.ogg",
+          "rpm": 1500,
+          "load": "on",
+          "src": 141245,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 45,
+          "measuredRpm": 1477,
+          "seam": 0.18,
+          "at": 10.66
+        },
+        {
+          "file": "engines/logan/off_1500.ogg",
+          "rpm": 1500,
+          "load": "off",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.676,
+          "cycles": 34,
+          "measuredRpm": 1561,
+          "seam": 0.24,
+          "at": 31.94
+        },
+        {
+          "file": "engines/logan/on_2000.ogg",
+          "rpm": 2000,
+          "load": "on",
+          "src": 141245,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 60,
+          "measuredRpm": 1986,
+          "seam": 0.84,
+          "at": 124.24
+        },
+        {
+          "file": "engines/logan/off_2000.ogg",
+          "rpm": 2000,
+          "load": "off",
+          "src": 141245,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 60,
+          "measuredRpm": 2038,
+          "seam": 0.11,
+          "at": 141.98
+        },
+        {
+          "file": "engines/logan/on_2700.ogg",
+          "rpm": 2700,
+          "load": "on",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 81,
+          "measuredRpm": 2781,
+          "seam": 0.33,
+          "at": 5.24
+        },
+        {
+          "file": "engines/logan/off_2700.ogg",
+          "rpm": 2700,
+          "load": "off",
+          "src": 141245,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 81,
+          "measuredRpm": 2752,
+          "seam": 1,
+          "at": 92.34
+        },
+        {
+          "file": "engines/logan/on_3500.ogg",
+          "rpm": 3500,
+          "load": "on",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 105,
+          "measuredRpm": 3532,
+          "seam": 0.31,
+          "at": 33.52
+        },
+        {
+          "file": "engines/logan/off_3500.ogg",
+          "rpm": 3500,
+          "load": "off",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 105,
+          "measuredRpm": 3532,
+          "seam": 0.31,
+          "at": 33.62
+        },
+        {
+          "file": "engines/logan/on_4400.ogg",
+          "rpm": 4400,
+          "load": "on",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 132,
+          "measuredRpm": 4138,
+          "seam": 0.18,
+          "at": 13.24
+        },
+        {
+          "file": "engines/logan/off_4400.ogg",
+          "rpm": 4400,
+          "load": "off",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.835,
+          "cycles": 123,
+          "measuredRpm": 4068,
+          "seam": 1.05,
+          "at": 36.18
+        },
+        {
+          "file": "engines/logan/on_5400.ogg",
+          "rpm": 5400,
+          "load": "on",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 162,
+          "measuredRpm": 5572,
+          "seam": 0.7,
+          "at": 14.52
+        },
+        {
+          "file": "engines/logan/off_5400.ogg",
+          "rpm": 5400,
+          "load": "off",
+          "src": 141240,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 162,
+          "measuredRpm": 5572,
+          "seam": 0.7,
+          "at": 14.76
+        }
+      ]
+    },
+    "megane": {
+      "engine": "Renault K4M 1.6 16V DOHC, 82 kW @ 6000, 151 Nm @ 4200",
+      "idle": 750,
+      "redline": 6500,
+      "diesel": false,
+      "grains": [
+        {
+          "file": "engines/megane/idle_750.ogg",
+          "rpm": 750,
+          "load": "idle",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.636,
+          "cycles": 16,
+          "measuredRpm": 755,
+          "seam": 0.15,
+          "at": 27.56
+        },
+        {
+          "file": "engines/megane/on_1000.ogg",
+          "rpm": 1000,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.446,
+          "cycles": 15,
+          "measuredRpm": 1045,
+          "seam": 0.48,
+          "at": 26.46
+        },
+        {
+          "file": "engines/megane/off_1000.ogg",
+          "rpm": 1000,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.476,
+          "cycles": 16,
+          "measuredRpm": 1048,
+          "seam": 0.54,
+          "at": 6.94
+        },
+        {
+          "file": "engines/megane/on_1400.ogg",
+          "rpm": 1400,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 42,
+          "measuredRpm": 1301,
+          "seam": 0.37,
+          "at": 1.3
+        },
+        {
+          "file": "engines/megane/off_1400.ogg",
+          "rpm": 1400,
+          "load": "off",
+          "src": 425656,
+          "borrowed": false,
+          "seconds": 0.639,
+          "cycles": 30,
+          "measuredRpm": 1537,
+          "seam": 0.4,
+          "at": 7.6
+        },
+        {
+          "file": "engines/megane/on_1900.ogg",
+          "rpm": 1900,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 57,
+          "measuredRpm": 1783,
+          "seam": 0.03,
+          "at": 20.8
+        },
+        {
+          "file": "engines/megane/off_1900.ogg",
+          "rpm": 1900,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.691,
+          "cycles": 44,
+          "measuredRpm": 1966,
+          "seam": 1.12,
+          "at": 6.12
+        },
+        {
+          "file": "engines/megane/on_2600.ogg",
+          "rpm": 2600,
+          "load": "on",
+          "src": 425656,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2680,
+          "seam": 0.04,
+          "at": 5.56
+        },
+        {
+          "file": "engines/megane/off_2600.ogg",
+          "rpm": 2600,
+          "load": "off",
+          "src": 425656,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2649,
+          "seam": 0.1,
+          "at": 6.62
+        },
+        {
+          "file": "engines/megane/on_3400.ogg",
+          "rpm": 3400,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.878,
+          "cycles": 100,
+          "measuredRpm": 3299,
+          "seam": 0.07,
+          "at": 22.6
+        },
+        {
+          "file": "engines/megane/off_3400.ogg",
+          "rpm": 3400,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 102,
+          "measuredRpm": 3368,
+          "seam": 0.01,
+          "at": 4.94
+        },
+        {
+          "file": "engines/megane/on_4200.ogg",
+          "rpm": 4200,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 126,
+          "measuredRpm": 4145,
+          "seam": 0.69,
+          "at": 12.46
+        },
+        {
+          "file": "engines/megane/off_4200.ogg",
+          "rpm": 4200,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 126,
+          "measuredRpm": 4134,
+          "seam": 0.39,
+          "at": 4.88
+        },
+        {
+          "file": "engines/megane/on_5200.ogg",
+          "rpm": 5200,
+          "load": "on",
+          "src": 141240,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 156,
+          "measuredRpm": 4802,
+          "seam": 0.01,
+          "at": 3.98
+        },
+        {
+          "file": "engines/megane/off_5200.ogg",
+          "rpm": 5200,
+          "load": "off",
+          "src": 141240,
+          "borrowed": true,
+          "seconds": 0.665,
+          "cycles": 116,
+          "measuredRpm": 5064,
+          "seam": 0.46,
+          "at": 36.74
+        }
+      ]
+    },
+    "focus": {
+      "engine": "Ford Zetec-SE 1.6 16V (Sigma, Yamaha-designed), 74 kW @ 6000, 145 Nm @ 4000",
+      "idle": 750,
+      "redline": 6500,
+      "diesel": false,
+      "grains": [
+        {
+          "file": "engines/focus/idle_650.ogg",
+          "rpm": 650,
+          "load": "idle",
+          "src": 732546,
+          "borrowed": false,
+          "seconds": 0.873,
+          "cycles": 19,
+          "measuredRpm": 653,
+          "seam": 0.04,
+          "at": 5.18
+        },
+        {
+          "file": "engines/focus/on_1000.ogg",
+          "rpm": 1000,
+          "load": "on",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.446,
+          "cycles": 15,
+          "measuredRpm": 1045,
+          "seam": 0.48,
+          "at": 26.46
+        },
+        {
+          "file": "engines/focus/off_1000.ogg",
+          "rpm": 1000,
+          "load": "off",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.476,
+          "cycles": 16,
+          "measuredRpm": 1048,
+          "seam": 0.54,
+          "at": 6.94
+        },
+        {
+          "file": "engines/focus/on_1400.ogg",
+          "rpm": 1400,
+          "load": "on",
+          "src": 575266,
+          "borrowed": false,
+          "seconds": 0.489,
+          "cycles": 23,
+          "measuredRpm": 1453,
+          "seam": 1.22,
+          "at": 6.42
+        },
+        {
+          "file": "engines/focus/off_1400.ogg",
+          "rpm": 1400,
+          "load": "off",
+          "src": 575266,
+          "borrowed": false,
+          "seconds": 0.467,
+          "cycles": 22,
+          "measuredRpm": 1405,
+          "seam": 0.64,
+          "at": 5.3
+        },
+        {
+          "file": "engines/focus/on_1700.ogg",
+          "rpm": 1700,
+          "load": "on",
+          "src": 575266,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 51,
+          "measuredRpm": 1556,
+          "seam": 0.01,
+          "at": 13.8
+        },
+        {
+          "file": "engines/focus/off_1700.ogg",
+          "rpm": 1700,
+          "load": "off",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.543,
+          "cycles": 31,
+          "measuredRpm": 1764,
+          "seam": 0.41,
+          "at": 14.76
+        },
+        {
+          "file": "engines/focus/on_2600.ogg",
+          "rpm": 2600,
+          "load": "on",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2591,
+          "seam": 0.12,
+          "at": 11
+        },
+        {
+          "file": "engines/focus/off_2600.ogg",
+          "rpm": 2600,
+          "load": "off",
+          "src": 425656,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2649,
+          "seam": 0.1,
+          "at": 6.62
+        },
+        {
+          "file": "engines/focus/on_3400.ogg",
+          "rpm": 3400,
+          "load": "on",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.878,
+          "cycles": 100,
+          "measuredRpm": 3299,
+          "seam": 0.07,
+          "at": 22.6
+        },
+        {
+          "file": "engines/focus/off_3400.ogg",
+          "rpm": 3400,
+          "load": "off",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 102,
+          "measuredRpm": 3368,
+          "seam": 0.01,
+          "at": 4.94
+        },
+        {
+          "file": "engines/focus/on_4200.ogg",
+          "rpm": 4200,
+          "load": "on",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 126,
+          "measuredRpm": 4145,
+          "seam": 0.69,
+          "at": 12.46
+        },
+        {
+          "file": "engines/focus/off_4200.ogg",
+          "rpm": 4200,
+          "load": "off",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 126,
+          "measuredRpm": 4134,
+          "seam": 0.39,
+          "at": 4.88
+        }
+      ]
+    },
+    "mazda3": {
+      "engine": "Mazda MZR 2.0 (LF-DE, aluminium DOHC 16V), 110 kW @ 6500, 187 Nm @ 4500",
+      "idle": 750,
+      "redline": 6750,
+      "diesel": false,
+      "grains": [
+        {
+          "file": "engines/mazda3/idle_840.ogg",
+          "rpm": 840,
+          "load": "idle",
+          "src": 818291,
+          "borrowed": false,
+          "seconds": 0.889,
+          "cycles": 25,
+          "measuredRpm": 844,
+          "seam": 0.08,
+          "at": 3.52
+        },
+        {
+          "file": "engines/mazda3/on_1100.ogg",
+          "rpm": 1100,
+          "load": "on",
+          "src": 818293,
+          "borrowed": false,
+          "seconds": 0.76,
+          "cycles": 28,
+          "measuredRpm": 1033,
+          "seam": 0.01,
+          "at": 5.62
+        },
+        {
+          "file": "engines/mazda3/off_1100.ogg",
+          "rpm": 1100,
+          "load": "off",
+          "src": 818293,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 33,
+          "measuredRpm": 1113,
+          "seam": 0.58,
+          "at": 13.26
+        },
+        {
+          "file": "engines/mazda3/on_1500.ogg",
+          "rpm": 1500,
+          "load": "on",
+          "src": 818293,
+          "borrowed": false,
+          "seconds": 0.596,
+          "cycles": 30,
+          "measuredRpm": 1510,
+          "seam": 1.47,
+          "at": 9.64
+        },
+        {
+          "file": "engines/mazda3/off_1500.ogg",
+          "rpm": 1500,
+          "load": "off",
+          "src": 818293,
+          "borrowed": false,
+          "seconds": 0.596,
+          "cycles": 30,
+          "measuredRpm": 1510,
+          "seam": 1.47,
+          "at": 9.74
+        },
+        {
+          "file": "engines/mazda3/on_1900.ogg",
+          "rpm": 1900,
+          "load": "on",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 57,
+          "measuredRpm": 1783,
+          "seam": 0.03,
+          "at": 20.8
+        },
+        {
+          "file": "engines/mazda3/off_1900.ogg",
+          "rpm": 1900,
+          "load": "off",
+          "src": 818293,
+          "borrowed": false,
+          "seconds": 0.359,
+          "cycles": 23,
+          "measuredRpm": 1995,
+          "seam": 0.88,
+          "at": 8.9
+        },
+        {
+          "file": "engines/mazda3/on_2600.ogg",
+          "rpm": 2600,
+          "load": "on",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2591,
+          "seam": 0.12,
+          "at": 11
+        },
+        {
+          "file": "engines/mazda3/off_2600.ogg",
+          "rpm": 2600,
+          "load": "off",
+          "src": 425656,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2649,
+          "seam": 0.1,
+          "at": 6.62
+        },
+        {
+          "file": "engines/mazda3/on_3400.ogg",
+          "rpm": 3400,
+          "load": "on",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.878,
+          "cycles": 100,
+          "measuredRpm": 3299,
+          "seam": 0.07,
+          "at": 22.6
+        },
+        {
+          "file": "engines/mazda3/off_3400.ogg",
+          "rpm": 3400,
+          "load": "off",
+          "src": 818293,
+          "borrowed": false,
+          "seconds": 0.446,
+          "cycles": 51,
+          "measuredRpm": 3504,
+          "seam": 0.41,
+          "at": 8
+        },
+        {
+          "file": "engines/mazda3/on_4300.ogg",
+          "rpm": 4300,
+          "load": "on",
+          "src": 818293,
+          "borrowed": false,
+          "seconds": 0.352,
+          "cycles": 51,
+          "measuredRpm": 4432,
+          "seam": 0.4,
+          "at": 7.84
+        },
+        {
+          "file": "engines/mazda3/off_4300.ogg",
+          "rpm": 4300,
+          "load": "off",
+          "src": 380719,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 129,
+          "measuredRpm": 4200,
+          "seam": 0.19,
+          "at": 23.68
+        }
+      ]
+    },
+    "logan_police": {
+      "engine": "Renault K9K 1.5 dCi 8V common-rail turbo-diesel, 66 kW @ 4000, 220 Nm @ 1750",
+      "idle": 820,
+      "redline": 4800,
+      "diesel": true,
+      "grains": [
+        {
+          "file": "engines/logan_police/idle_820.ogg",
+          "rpm": 820,
+          "load": "idle",
+          "src": 848361,
+          "borrowed": false,
+          "seconds": 0.874,
+          "cycles": 24,
+          "measuredRpm": 819,
+          "seam": 0.01,
+          "at": 2.26
+        },
+        {
+          "file": "engines/logan_police/on_1100.ogg",
+          "rpm": 1100,
+          "load": "on",
+          "src": 848361,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 33,
+          "measuredRpm": 1127,
+          "seam": 0.21,
+          "at": 38.78
+        },
+        {
+          "file": "engines/logan_police/off_1100.ogg",
+          "rpm": 1100,
+          "load": "off",
+          "src": 848361,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 33,
+          "measuredRpm": 1100,
+          "seam": 1.02,
+          "at": 38.22
+        },
+        {
+          "file": "engines/logan_police/on_1500.ogg",
+          "rpm": 1500,
+          "load": "on",
+          "src": 521768,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 45,
+          "measuredRpm": 1509,
+          "seam": 0.1,
+          "at": 315.22
+        },
+        {
+          "file": "engines/logan_police/off_1500.ogg",
+          "rpm": 1500,
+          "load": "off",
+          "src": 521768,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 45,
+          "measuredRpm": 1489,
+          "seam": 0.99,
+          "at": 179.58
+        },
+        {
+          "file": "engines/logan_police/on_1900.ogg",
+          "rpm": 1900,
+          "load": "on",
+          "src": 521768,
+          "borrowed": false,
+          "seconds": 0.707,
+          "cycles": 45,
+          "measuredRpm": 1860,
+          "seam": 0.03,
+          "at": 338.6
+        },
+        {
+          "file": "engines/logan_police/off_1900.ogg",
+          "rpm": 1900,
+          "load": "off",
+          "src": 521768,
+          "borrowed": false,
+          "seconds": 0.77,
+          "cycles": 49,
+          "measuredRpm": 1844,
+          "seam": 0.12,
+          "at": 183.6
+        },
+        {
+          "file": "engines/logan_police/on_2600.ogg",
+          "rpm": 2600,
+          "load": "on",
+          "src": 521768,
+          "borrowed": false,
+          "seconds": 0.561,
+          "cycles": 49,
+          "measuredRpm": 2583,
+          "seam": 0.53,
+          "at": 394.52
+        },
+        {
+          "file": "engines/logan_police/off_2600.ogg",
+          "rpm": 2600,
+          "load": "off",
+          "src": 521768,
+          "borrowed": false,
+          "seconds": 0.561,
+          "cycles": 49,
+          "measuredRpm": 2584,
+          "seam": 0.94,
+          "at": 395.04
+        },
+        {
+          "file": "engines/logan_police/on_4200.ogg",
+          "rpm": 4200,
+          "load": "on",
+          "src": 500193,
+          "borrowed": false,
+          "seconds": 0.732,
+          "cycles": 103,
+          "measuredRpm": 4199,
+          "seam": 0.58,
+          "at": 17.24
+        }
+      ]
+    },
+    "logan_race": {
+      "engine": "Dacia Logan Cup: K4M 1.6 16V race tune, free-flow exhaust, 88 kW, rev limit 7200",
+      "idle": 950,
+      "redline": 7200,
+      "diesel": false,
+      "grains": [
+        {
+          "file": "engines/logan_race/idle_850.ogg",
+          "rpm": 850,
+          "load": "idle",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.349,
+          "cycles": 10,
+          "measuredRpm": 851,
+          "seam": 0.6,
+          "at": 7.84
+        },
+        {
+          "file": "engines/logan_race/on_1400.ogg",
+          "rpm": 1400,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 42,
+          "measuredRpm": 1301,
+          "seam": 0.37,
+          "at": 1.3
+        },
+        {
+          "file": "engines/logan_race/off_1400.ogg",
+          "rpm": 1400,
+          "load": "off",
+          "src": 425656,
+          "borrowed": false,
+          "seconds": 0.639,
+          "cycles": 30,
+          "measuredRpm": 1537,
+          "seam": 0.4,
+          "at": 7.6
+        },
+        {
+          "file": "engines/logan_race/on_1900.ogg",
+          "rpm": 1900,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 57,
+          "measuredRpm": 1783,
+          "seam": 0.03,
+          "at": 20.8
+        },
+        {
+          "file": "engines/logan_race/off_1900.ogg",
+          "rpm": 1900,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.691,
+          "cycles": 44,
+          "measuredRpm": 1966,
+          "seam": 1.12,
+          "at": 6.12
+        },
+        {
+          "file": "engines/logan_race/on_2600.ogg",
+          "rpm": 2600,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2591,
+          "seam": 0.12,
+          "at": 11
+        },
+        {
+          "file": "engines/logan_race/off_2600.ogg",
+          "rpm": 2600,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 78,
+          "measuredRpm": 2684,
+          "seam": 0.5,
+          "at": 14.04
+        },
+        {
+          "file": "engines/logan_race/on_3400.ogg",
+          "rpm": 3400,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.878,
+          "cycles": 100,
+          "measuredRpm": 3299,
+          "seam": 0.07,
+          "at": 22.6
+        },
+        {
+          "file": "engines/logan_race/off_3400.ogg",
+          "rpm": 3400,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 102,
+          "measuredRpm": 3368,
+          "seam": 0.01,
+          "at": 4.94
+        },
+        {
+          "file": "engines/logan_race/on_4200.ogg",
+          "rpm": 4200,
+          "load": "on",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 126,
+          "measuredRpm": 4145,
+          "seam": 0.69,
+          "at": 12.46
+        },
+        {
+          "file": "engines/logan_race/off_4200.ogg",
+          "rpm": 4200,
+          "load": "off",
+          "src": 380719,
+          "borrowed": false,
+          "seconds": 0.896,
+          "cycles": 126,
+          "measuredRpm": 4134,
+          "seam": 0.39,
+          "at": 4.88
+        },
+        {
+          "file": "engines/logan_race/on_5200.ogg",
+          "rpm": 5200,
+          "load": "on",
+          "src": 141240,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 156,
+          "measuredRpm": 4802,
+          "seam": 0.01,
+          "at": 3.98
+        },
+        {
+          "file": "engines/logan_race/off_5200.ogg",
+          "rpm": 5200,
+          "load": "off",
+          "src": 141240,
+          "borrowed": true,
+          "seconds": 0.665,
+          "cycles": 116,
+          "measuredRpm": 5064,
+          "seam": 0.46,
+          "at": 36.74
+        },
+        {
+          "file": "engines/logan_race/on_6000.ogg",
+          "rpm": 6000,
+          "load": "on",
+          "src": 141240,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 180,
+          "measuredRpm": 6009,
+          "seam": 0.66,
+          "at": 4.8
+        },
+        {
+          "file": "engines/logan_race/off_6000.ogg",
+          "rpm": 6000,
+          "load": "off",
+          "src": 141240,
+          "borrowed": true,
+          "seconds": 0.896,
+          "cycles": 180,
+          "measuredRpm": 5946,
+          "seam": 0.36,
+          "at": 43.38
+        }
+      ]
+    }
+  },
+  "fx": {
+    "tyre_squeal": {
+      "file": "fx/tyre_squeal.ogg",
+      "src": 850041,
+      "loop": true,
+      "seconds": 3.813,
+      "corr": 0.13,
+      "seam": 1.85
+    },
+    "road": {
+      "file": "fx/road.ogg",
+      "src": 795866,
+      "loop": true,
+      "seconds": 3.909,
+      "corr": 0.3,
+      "seam": 0.4
+    },
+    "siren_wail": {
+      "file": "fx/siren_wail.ogg",
+      "src": 882915,
+      "loop": true,
+      "seconds": 4.8,
+      "corr": 0.96,
+      "seam": 0.68
+    },
+    "siren_yelp": {
+      "file": "fx/siren_yelp.ogg",
+      "src": 882916,
+      "loop": true,
+      "seconds": 0.6,
+      "corr": 0.94,
+      "seam": 0.42
+    },
+    "siren_hilo": {
+      "file": "fx/siren_hilo.ogg",
+      "src": 882917,
+      "loop": true,
+      "seconds": 1.467,
+      "corr": 0.65,
+      "seam": 0.14
+    },
+    "crash_light": {
+      "file": "fx/crash_light.ogg",
+      "src": 332058,
+      "loop": false,
+      "seconds": 0.9
+    },
+    "crash_med": {
+      "file": "fx/crash_med.ogg",
+      "src": 332056,
+      "loop": false,
+      "seconds": 0.29
+    },
+    "crash_heavy": {
+      "file": "fx/crash_heavy.ogg",
+      "src": 592388,
+      "loop": false,
+      "seconds": 2.11
+    },
+    "prop_fall": {
+      "file": "fx/prop_fall.ogg",
+      "src": 515313,
+      "loop": false,
+      "seconds": 5
+    },
+    "start_renault": {
+      "file": "fx/start_renault.ogg",
+      "src": 380716,
+      "loop": false,
+      "seconds": 4
+    },
+    "start_ford": {
+      "file": "fx/start_ford.ogg",
+      "src": 575266,
+      "loop": false,
+      "seconds": 4
+    },
+    "start_generic": {
+      "file": "fx/start_generic.ogg",
+      "src": 362943,
+      "loop": false,
+      "seconds": 4
+    },
+    "beep": {
+      "file": "fx/beep.ogg",
+      "src": 388046,
+      "loop": false,
+      "seconds": 0.2
+    },
+    "horn": {
+      "file": "fx/horn.ogg",
+      "src": 553150,
+      "loop": false,
+      "seconds": 1.4
+    },
+    "win": {
+      "file": "fx/win.ogg",
+      "src": 438935,
+      "loop": false,
+      "seconds": 4.5
+    },
+    "lose": {
+      "file": "fx/lose.ogg",
+      "src": 751863,
+      "loop": false,
+      "seconds": 1.49
+    },
+    "ui_move": {
+      "file": "fx/ui_move.ogg",
+      "src": 200469,
+      "loop": false,
+      "seconds": 0.22
+    },
+    "ui_select": {
+      "file": "fx/ui_select.ogg",
+      "src": 736912,
+      "loop": false,
+      "seconds": 0.06
+    },
+    "ui_back": {
+      "file": "fx/ui_back.ogg",
+      "src": 587834,
+      "loop": false,
+      "seconds": 0.2
+    },
+    "shift_1": {
+      "file": "fx/shift_1.ogg",
+      "loop": false,
+      "src": 380723,
+      "seconds": 0.45
+    },
+    "shift_2": {
+      "file": "fx/shift_2.ogg",
+      "loop": false,
+      "src": 380723,
+      "seconds": 0.45
+    },
+    "shift_3": {
+      "file": "fx/shift_3.ogg",
+      "loop": false,
+      "src": 380723,
+      "seconds": 0.45
+    }
+  },
+  "sources": {
+    "141240": {
+      "title": "Renault 19 underhood acceleration",
+      "author": "lovretta",
+      "license": "CC0",
+      "url": "https://freesound.org/s/141240/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/logan/idle_780.ogg",
+        "engines/logan/off_1500.ogg",
+        "engines/logan/off_3500.ogg",
+        "engines/logan/off_4400.ogg",
+        "engines/logan/off_5400.ogg",
+        "engines/logan/on_2700.ogg",
+        "engines/logan/on_3500.ogg",
+        "engines/logan/on_4400.ogg",
+        "engines/logan/on_5400.ogg",
+        "engines/logan_race/off_5200.ogg",
+        "engines/logan_race/off_6000.ogg",
+        "engines/logan_race/on_5200.ogg",
+        "engines/logan_race/on_6000.ogg",
+        "engines/megane/off_5200.ogg",
+        "engines/megane/on_5200.ogg"
+      ]
+    },
+    "141245": {
+      "title": "Reault 19 driving 2",
+      "author": "lovretta",
+      "license": "CC0",
+      "url": "https://freesound.org/s/141245/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/logan/off_1100.ogg",
+        "engines/logan/off_2000.ogg",
+        "engines/logan/off_2700.ogg",
+        "engines/logan/on_1100.ogg",
+        "engines/logan/on_1500.ogg",
+        "engines/logan/on_2000.ogg"
+      ]
+    },
+    "200469": {
+      "title": "Menu Scroll/ Selection Sound",
+      "author": "CS279",
+      "license": "CC0",
+      "url": "https://freesound.org/people/CS279/sounds/200469/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/ui_move.ogg"
+      ]
+    },
+    "332056": {
+      "title": "Fast Collision",
+      "author": "qubodup",
+      "license": "CC0",
+      "url": "https://freesound.org/people/qubodup/sounds/332056/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/crash_med.ogg"
+      ]
+    },
+    "332058": {
+      "title": "Collision",
+      "author": "qubodup",
+      "license": "CC0",
+      "url": "https://freesound.org/people/qubodup/sounds/332058/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/crash_light.ogg"
+      ]
+    },
+    "362943": {
+      "title": "car, engine, start, Chevrolet Lacetti 1.4",
+      "author": "AlexanderChe",
+      "license": "CC0",
+      "url": "https://freesound.org/people/AlexanderChe/sounds/362943/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/start_generic.ogg"
+      ]
+    },
+    "380716": {
+      "title": "03_Renault_duster_Engine_strarts_inside_keys.wav",
+      "author": "semenov_nick",
+      "license": "CC0",
+      "url": "https://freesound.org/s/380716/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/start_renault.ogg"
+      ]
+    },
+    "380719": {
+      "title": "00_Renault_duster_Exaust_3times_outdoor.wav",
+      "author": "semenov_nick",
+      "license": "CC0",
+      "url": "https://freesound.org/s/380719/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/focus/off_1000.ogg",
+        "engines/focus/off_1700.ogg",
+        "engines/focus/off_3400.ogg",
+        "engines/focus/off_4200.ogg",
+        "engines/focus/on_1000.ogg",
+        "engines/focus/on_2600.ogg",
+        "engines/focus/on_3400.ogg",
+        "engines/focus/on_4200.ogg",
+        "engines/logan_race/idle_850.ogg",
+        "engines/logan_race/off_1900.ogg",
+        "engines/logan_race/off_2600.ogg",
+        "engines/logan_race/off_3400.ogg",
+        "engines/logan_race/off_4200.ogg",
+        "engines/logan_race/on_1400.ogg",
+        "engines/logan_race/on_1900.ogg",
+        "engines/logan_race/on_2600.ogg",
+        "engines/logan_race/on_3400.ogg",
+        "engines/logan_race/on_4200.ogg",
+        "engines/mazda3/off_4300.ogg",
+        "engines/mazda3/on_1900.ogg",
+        "engines/mazda3/on_2600.ogg",
+        "engines/mazda3/on_3400.ogg",
+        "engines/megane/idle_750.ogg",
+        "engines/megane/off_1000.ogg",
+        "engines/megane/off_1900.ogg",
+        "engines/megane/off_3400.ogg",
+        "engines/megane/off_4200.ogg",
+        "engines/megane/on_1000.ogg",
+        "engines/megane/on_1400.ogg",
+        "engines/megane/on_1900.ogg",
+        "engines/megane/on_3400.ogg",
+        "engines/megane/on_4200.ogg"
+      ]
+    },
+    "380723": {
+      "title": "04_Renault_duster_Gearbox.wav",
+      "author": "semenov_nick",
+      "license": "CC0",
+      "url": "https://freesound.org/s/380723/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/shift_1.ogg",
+        "fx/shift_2.ogg",
+        "fx/shift_3.ogg"
+      ]
+    },
+    "388046": {
+      "title": "beep_up.wav",
+      "author": "paep3nguin",
+      "license": "CC0",
+      "url": "https://freesound.org/people/paep3nguin/sounds/388046/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/beep.ogg"
+      ]
+    },
+    "425656": {
+      "title": "renault kangoo 1.6 16v onboard engine gas pressing on idle mono 4061.wav",
+      "author": "Soundholder",
+      "license": "CC-BY",
+      "url": "https://freesound.org/s/425656/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/focus/off_2600.ogg",
+        "engines/logan_race/off_1400.ogg",
+        "engines/mazda3/off_2600.ogg",
+        "engines/megane/off_1400.ogg",
+        "engines/megane/off_2600.ogg",
+        "engines/megane/on_2600.ogg"
+      ]
+    },
+    "438935": {
+      "title": "Epic Sting",
+      "author": "iwanPlays",
+      "license": "CC0",
+      "url": "https://freesound.org/people/iwanPlays/sounds/438935/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/win.ogg"
+      ]
+    },
+    "500193": {
+      "title": "Diesel engine starting revving and stopping",
+      "author": "chlund",
+      "license": "CC0",
+      "url": "https://freesound.org/s/500193/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/logan_police/on_4200.ogg"
+      ]
+    },
+    "515313": {
+      "title": "timber tree falling 1",
+      "author": "matt_beer",
+      "license": "CC0",
+      "url": "https://freesound.org/people/matt_beer/sounds/515313/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/prop_fall.ogg"
+      ]
+    },
+    "521768": {
+      "title": "Diesel drive in Belgium",
+      "author": "gecop",
+      "license": "CC0",
+      "url": "https://freesound.org/s/521768/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/logan_police/off_1500.ogg",
+        "engines/logan_police/off_1900.ogg",
+        "engines/logan_police/off_2600.ogg",
+        "engines/logan_police/on_1500.ogg",
+        "engines/logan_police/on_1900.ogg",
+        "engines/logan_police/on_2600.ogg"
+      ]
+    },
+    "553150": {
+      "title": "Car Horn Honk 01- Single, Distant - EXT",
+      "author": "Brett+Butter",
+      "license": "CC0",
+      "url": "https://freesound.org/people/Brett+Butter/sounds/553150/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/horn.ogg"
+      ]
+    },
+    "575266": {
+      "title": "car start idle front 09.flac",
+      "author": "TRP",
+      "license": "CC0",
+      "url": "https://freesound.org/s/575266/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/focus/off_1400.ogg",
+        "engines/focus/on_1400.ogg",
+        "engines/focus/on_1700.ogg",
+        "fx/start_ford.ogg"
+      ]
+    },
+    "587834": {
+      "title": "UI Close menu",
+      "author": "SamsterBirdies",
+      "license": "CC0",
+      "url": "https://freesound.org/people/SamsterBirdies/sounds/587834/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/ui_back.ogg"
+      ]
+    },
+    "592388": {
+      "title": "Car Crash (with Glass)",
+      "author": "magnuswaker",
+      "license": "CC0",
+      "url": "https://freesound.org/people/magnuswaker/sounds/592388/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/crash_heavy.ogg"
+      ]
+    },
+    "732546": {
+      "title": "Engine on : off (Ford Fiesta)",
+      "author": "Jokerman83",
+      "license": "CC0",
+      "url": "https://freesound.org/s/732546/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/focus/idle_650.ogg"
+      ]
+    },
+    "736912": {
+      "title": "menu_click",
+      "author": "jackosnb",
+      "license": "CC0",
+      "url": "https://freesound.org/people/jackosnb/sounds/736912/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/ui_select.ogg"
+      ]
+    },
+    "751863": {
+      "title": "failure notification sound",
+      "author": "_def",
+      "license": "CC0",
+      "url": "https://freesound.org/people/_def/sounds/751863/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/lose.ogg"
+      ]
+    },
+    "795866": {
+      "title": "Car Interior, Driving on Highway, Wet Pavement",
+      "author": "bmacphail",
+      "license": "CC0",
+      "url": "https://freesound.org/people/bmacphail/sounds/795866/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/road.ogg"
+      ]
+    },
+    "818291": {
+      "title": "Engine Idle",
+      "author": "microman502",
+      "license": "CC0",
+      "url": "https://freesound.org/s/818291/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/mazda3/idle_840.ogg"
+      ]
+    },
+    "818293": {
+      "title": "Engine Rev",
+      "author": "microman502",
+      "license": "CC0",
+      "url": "https://freesound.org/s/818293/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/mazda3/off_1100.ogg",
+        "engines/mazda3/off_1500.ogg",
+        "engines/mazda3/off_1900.ogg",
+        "engines/mazda3/off_3400.ogg",
+        "engines/mazda3/on_1100.ogg",
+        "engines/mazda3/on_1500.ogg",
+        "engines/mazda3/on_4300.ogg"
+      ]
+    },
+    "848361": {
+      "title": "Car Internal - Idle to Fast",
+      "author": "andrewfordham",
+      "license": "CC0",
+      "url": "https://freesound.org/s/848361/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "engines/logan_police/idle_820.ogg",
+        "engines/logan_police/off_1100.ogg",
+        "engines/logan_police/on_1100.ogg"
+      ]
+    },
+    "850041": {
+      "title": "tire-squeal",
+      "author": "JeffPearson",
+      "license": "CC0",
+      "url": "https://freesound.org/people/JeffPearson/sounds/850041/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/tyre_squeal.ogg"
+      ]
+    },
+    "882915": {
+      "title": "Emergency Siren Wail",
+      "author": "Qvantor",
+      "license": "CC0",
+      "url": "https://freesound.org/people/Qvantor/sounds/882915/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/siren_wail.ogg"
+      ]
+    },
+    "882916": {
+      "title": "Police Siren Yelp",
+      "author": "Qvantor",
+      "license": "CC0",
+      "url": "https://freesound.org/people/Qvantor/sounds/882916/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/siren_yelp.ogg"
+      ]
+    },
+    "882917": {
+      "title": "Two-Tone Siren Hi-Lo",
+      "author": "Qvantor",
+      "license": "CC0",
+      "url": "https://freesound.org/people/Qvantor/sounds/882917/",
+      "via": "Freesound HQ preview",
+      "files": [
+        "fx/siren_hilo.ogg"
+      ]
+    }
+  }
+}

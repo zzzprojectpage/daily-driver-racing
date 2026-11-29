@@ -52,6 +52,8 @@ export class TouchControls {
         <button data-tap="KeyT" title="Next start">⇥</button>
         <button data-tap="KeyR" title="Reverse gear">R</button>
         <button data-tap="KeyN" title="Map on/off">Map</button>
+        <button data-tap="KeyB" title="Sound on/off">♪</button>
+        <button data-tap="KeyV" title="Siren (police car)">SIREN</button>
         <button data-full title="Fullscreen">⛶</button>
       </div>
       <div class="t-joy" aria-label="Joystick">

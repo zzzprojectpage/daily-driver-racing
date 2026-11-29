@@ -144,6 +144,24 @@ export class Vehicle {
   private clutch = 1;
   private launchT = 1;
   private revCut = false;
+  /** Fuel cut at the rev limiter (engine sound). */
+  get limiter(): boolean {
+    return this.revCut;
+  }
+  /** Tyre noise: how far past the grip limit the tyres are, 0..1 (wheel spin/lock, sliding). */
+  tyreSlip(): number {
+    let long = 0;
+    for (const w of this.wheels.values()) {
+      if (!w.onGround) continue;
+      const u = w.omega * w.radius;
+      long = Math.max(long, Math.abs((u - w.vf) / Math.max(Math.abs(w.vf), Math.abs(u), 2.0)));
+    }
+    const lat = Math.abs(this.gLat) / G;
+    const sp = Math.hypot(this.body.linvel().x, this.body.linvel().z);
+    const yawSlide = sp > 3 ? Math.abs(this.body.angvel().y) * 3 / sp : 0;
+    const v = Math.max((long - 0.12) / 0.35, (lat - 0.78) / 0.35, (yawSlide - 0.22) / 0.3);
+    return Math.min(1, Math.max(0, v));
+  }
   private reverseMode = false;
   private prevSpeed = 0;
   private gLat = 0;
