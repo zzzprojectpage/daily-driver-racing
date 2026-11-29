@@ -5,12 +5,12 @@ The agent updates this file after each milestone. Status: todo / in progress / d
 | Milestone | Status | Works | Does not work / not tested | Measured |
 |---|---|---|---|---|
 | 1 Project + car showroom | done | Vite+TS+Three+Rapier scaffold; all 4 GLBs load; turntable + CC0 HDRI showroom; ACES + sRGB + soft shadows + orbit; ← →/A D and buttons switch cars; DOM spec panel from cars.json; snapshot bridge | Focus renders white (cars.json says grey — GLB not edited, may tint in code later); showroom lighting a bit dark; gamepad not tested (no pad on this PC) | wheel+steering nodes found, positions match cars.json (±0.003 m); `npm run build` clean; 4 screenshots + 1 mobile (420 px) screenshot checked |
-| 2 Driving physics on a test pad | todo | | | |
-| 3 Cockpit view + steering wheel | todo | | | |
-| 3b Drivers | todo | | | |
-| 4 Circuit + lap timing | todo | | | |
-| 5 Graphics polish + performance | todo | | | |
-| 6 Sound and menus | todo | | | |
+| 2 Driving physics | done | Own 4-wheel model per GAME_SPEC (suspension, tyre relaxation, driveline, 5-speed auto with torque-converter one-way clutch, ABS/TC/ESC, brake bias, handbrake); arcade reverse (hold S at stop); stability fixes in (implicit tyre-force feedback, chassis-dragged tyre slip: straight launch, no low-speed yaw ring); crash rules with falling trees/poles, dents, airbags (crash.ts) | High-speed kerb/airborne behaviour not driven by a human; headless harness abandoned (verified in the real game in the browser instead) | In-browser playtests 2026-11-28: launch, steering, coast-down, T-bone contacts; physics 2-4 ms/frame with 15 cars in chase (headless Chromium, GTX 750 Ti) |
+| 3 Cockpit + chase cameras | done | 4 cameras (cockpit / chase-near / chase-far / bumper), steering wheel turned on its glTF axis, driver eye + head motion (g-s, shift glance), mouse + touch-drag look (free 360° while stopped), live rear-view mirrors, 3D dashboard gauges (real needles extracted per car; Focus gets procedural dials — all 6 cars have live speedo + tacho) | Megane interior mirror shows black (opaque rear glass in model) | Screenshots checked in each camera (M1/M2 playtests) |
+| 3b Drivers | done | Rig IK (two-bone, rest-pose agnostic): hands on wheel, head brace, pedals; seat + grip-angle tuning; cockpit close-ups; driver select in menu (↑ ↓ / buttons, saved); AI cars get random driver figures, updated when near | Driver models are the prepared GLB rigs only (no human customization) | bridge `snapshot().driverJoints`; seen in chase screenshots with AI drivers |
+| 4 Laps / race | partial | Chase race = 3 laps of a fixed road loop on **both** city maps: route progress, lap + position HUD, finish times, standings (see chase notes below); open world free-roam on all maps; T jumps between map start points | Standalone time trial with per-lap splits and a ghost: not implemented | loops: Bucharest 7.2 km, NYC I-95 1.84 km; full 3-lap race never driven end-to-end by a human |
+| 5 Graphics polish + performance | done | ACES + sRGB; shadow volume follows the car; cutout/decal/flat material rules per map; props (trees, lamps, signals, tram lines) that fall when hit; AI LOD models + merged plain materials; mobile/WebGL optimization pass (see notes) without lowering visual quality | "High" preset not measured at 1080p cockpit on the 750 Ti; NYC I-95 chase perf not measured (numbers below are the Bucharest chase) | Headless Chromium 1600x900 chase-far, 2026-11-28: open world 27-34 ms no traffic, 18-30 ms with traffic, chase 20-27 ms (all six modes) |
+| 6 Sound and menus | partial | Menus complete: car, driver, map, mode (open world / chase easy-medium-hard), PC-mobile switch, all persisted to localStorage; HUD, chase HUD + countdown + results, crash screen, loading %, context hints | **No sound at all** (engine, tyres, siren, UI, collision — milestone 6 is the remaining half) | `npm run build` clean 2026-11-29 (no TS errors) |
 
 ## Notes
 
@@ -19,8 +19,8 @@ The agent updates this file after each milestone. Status: todo / in progress / d
 - 2026-11-27: fifth car `logan_police` (2nd-gen Logan, Romanian Police livery) added to cars.json and copy-assets.mjs; front `caliper_FL/FR` nodes like the Mazda. Show it in the car select.
 - 2026-11-28: sixth car `logan_race` (1st-gen Logan race car, roll cage, wing) added to cars.json and copy-assets.mjs; front `caliper_FL/FR` nodes. Show it in the car select.
 - 2026-11-28: blue `logan` GLB rebuilt (tools/bl_transplant_logan.py): race-car lights, brakes (new `caliper_FL/FR` nodes) and Dacia logos, police-car interior and steering wheel (new pivot/axis/driver_eye in cars.json), clear front glass (alpha blend). Recheck its cockpit view.
-
 - 2026-11-28: live rear-view mirrors on all six cars (src/vehicle/mirrors.ts, hooked in showroom.ts loadCar). cars.json `mirrors` holds each glass (L, R, C: centre, normal, outline), measured by tools/bl_mirrors.py. Each mirror renders the scene from the reflected eye through an off-axis frustum, only while it is on screen; the reflecting plane is pre-adjusted for driver_eye. Tune ids (optional): `mirrors.on`, `mirrors.res` (scale, default 1 = 320 px side / 512 px interior), `mirrors.maxDist`, `mirrors.sideYawDeg`. The cockpit camera's default pitch keeps the interior mirror just out of view. The Megane's rear glass is opaque in its model, so its interior mirror shows a black window.
+- 2026-11-28: 3D dashboard gauges (src/gauges.ts): the speedometer/tachometer needles inside each GLB are found at load (by material name + seeded geometry box, calibrated dial pivots in cars.json `gauges`) and rotated live; the Focus binnacle is blank in the model, so a procedural dual-dial cluster is built into it. No GLB files edited.
 
 - 2026-11-28: **two modes** on the menu row *Mode* (G / Shift+G): **Open world** and **Chase · Easy/Medium/Hard**
   (chase switches the map to Bucharest; picking another map goes back to open world).
@@ -45,3 +45,37 @@ The agent updates this file after each milestone. Status: todo / in progress / d
     physics 2-4 ms/frame. Not tested: a full 3-lap finish (~15 min), a human driving a whole race.
   - Bridge: `start(car, "bucharest", "easy"|"medium"|"hard"|"off")`, `snapshot().race` / `snapshot().traffic`;
     dev: `__DDR_DEBUG__.spectate(i)` follows an AI racer (i) or police car with the camera.
+
+- 2026-11-28: **New York · I-95 map** (Washington Heights interchange, 99.Miles Sketchfab model, credited CC-free
+  Standard + NoAI in CREDITS.md): built by `tools/maps/bl_build_i95.py` (scale 0.27, ground/wall collision GLB,
+  textures capped 2K/1K), invisible drop-edge walls with visible concrete barriers
+  (`tools/maps/edge_walls.py` → `i95_edges.json`), apartment facades cut from Wikimedia photos
+  (`tools/maps/make_photo_facades.py`), 4 spawns, own fog/light/sun settings in maps.json.
+- 2026-11-29: the I-95 map got `i95_radar.json` (vector radar data) and `nyc_i95_race_route.json`, a **1.84 km
+  race loop** through the interchange and side streets (`tools/route/`). Chase mode now runs on **both** city maps:
+  `main.ts` `CHASE_MAPS = {bucharest, nyc_i95}` (default stays Bucharest; picking I-95 keeps the chase if it was
+  on). Open-world AI traffic works on I-95 too (road graph from the radar). Chase perf on I-95 not measured yet.
+- 2026-11-28: minimap is a **vector radar** on maps with radar JSON (roads by class, buildings, water, parks;
+  crisp at any zoom, 100 m cell index) and a rendered top-down picture on maps without (test pad). Chase draws
+  the loop (orange, white start line) and blips: racers yellow, police flashing red/blue, caught grey with an X,
+  traffic white; off-radar blips sit on the rim. North marker; zoom eases 0.7-1.6 px/m with speed; N toggles.
+- 2026-11-28: **mobile controls** (src/touch.ts): analog joystick (gas/brake/steer), handbrake, camera and
+  look-back buttons, top row (map, reverse, next start, restart, fullscreen, menu); menu row *PC / Mobile*
+  (saved). Touch-drag looks around while driving; full free 360° look when stopped. Chase HUD, minimap and
+  results box have compact mobile layouts.
+- 2026-11-29: **performance pass, no visual quality loss** (commit "Optimize mobile/WebGL performance"):
+  cockpit mirrors render one pass per frame staggered (`beginMirrorFrame`), mirrors fully off outside cockpit;
+  minimap redraws throttled to 30 Hz; physics capped at 24 substeps/frame (no spiral-of-death after a hitch);
+  map visuals get `matrixAutoUpdate = false`; AI cars culled at 350 m, shadows only within 45 m; traffic car
+  count adapts to the road network size; props frustum-culled.
+- 2026-11-29: full code inspection of all new systems (race, traffic, roadnet, route, minimap, touch, crash,
+  gauges, i95 map) and `npm run build` verified clean. Not run in the browser this day — the perf numbers above
+  are the 2026-11-28 headless runs (Bucharest chase). Next real playtest should cover: an I-95 chase
+  (`start("logan", "nyc_i95", "hard")`) and I-95 open-world traffic.
+
+## Still to do
+
+1. **Sound** (milestone 6): engine sample pitch, tyres, collision, siren for the police car, UI clicks.
+2. Optional time-trial mode with per-lap splits on the loops (M4 leftover).
+3. Playtest the I-95 chase end-to-end (perf + AI on a 1.84 km loop with elevation and tight ramps).
+4. Quality setting Low/Medium/High is only implicit today (pixel ratio + culling); expose it per AGENTS.md.
