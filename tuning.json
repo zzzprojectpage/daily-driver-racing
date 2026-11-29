@@ -18,6 +18,9 @@
     { "id": "cam.chaseDistance", "label": "Chase distance (m)", "value": 7.5, "min": 4, "max": 12, "step": 0.25 },
     { "id": "seat.forward", "label": "Seat forward (m)", "value": 0, "min": -0.12, "max": 0.12, "step": 0.005 },
     { "id": "seat.height", "label": "Seat height (m)", "value": 0, "min": -0.08, "max": 0.08, "step": 0.005 },
-    { "id": "driver.handGripAngle", "label": "Hand grip angle (deg)", "value": 90, "min": 60, "max": 115, "step": 1 }
+    { "id": "driver.handGripAngle", "label": "Hand grip angle (deg)", "value": 90, "min": 60, "max": 115, "step": 1 },
+    { "id": "audio.engine.pitch", "label": "Engine sound pitch trim", "value": 1.0, "min": 0.8, "max": 1.3, "step": 0.01 },
+    { "id": "audio.cockpit.muffle", "label": "Cockpit engine muffle", "value": 1.0, "min": 0.3, "max": 2, "step": 0.05 },
+    { "id": "audio.siren.gain", "label": "Siren volume", "value": 1.0, "min": 0, "max": 2, "step": 0.05 }
   ]
 }
